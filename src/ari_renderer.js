@@ -13,6 +13,17 @@ const SOFT_EDGE_WARM = 'rgba(66, 36, 22, 0.22)';
 const SOFT_EDGE_NAVY = 'rgba(18, 34, 62, 0.22)';
 const SOFT_EDGE_CRIMSON = 'rgba(84, 12, 22, 0.22)';
 
+/** Universal Canvas2D rounded-rect path helper (works on older iPadOS / Android tablets without ctx.roundRect). */
+function safeRoundRect(ctx, x, y, w, h, r) {
+  const rad = Math.max(0, Math.min(r || 0, Math.abs(w) * 0.5, Math.abs(h) * 0.5));
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
 /** Draw a smoothly tapered 3D-shaded painterly limb capsule with soft sunlit rim & ambient underside. */
 function drawPainterlyLimb(ctx, ax, ay, bx, by, rStart, rEnd, fillStyle, opts = {}) {
   const { rimColor = null, shadeColor = null, edgeColor = null, edgeWidth = 0.8 } = opts;
@@ -289,7 +300,7 @@ function drawLeg(ctx, leg, isFront, ghostTint) {
     }
     ctx.fillStyle = cuffGrad;
     ctx.beginPath();
-    ctx.roundRect(-5.3, -2.7, 10.6, 5.4, 2.7);
+    safeRoundRect(ctx, -5.3, -2.7, 10.6, 5.4, 2.7);
     ctx.fill();
     ctx.strokeStyle = SOFT_EDGE_WARM;
     ctx.lineWidth = 0.7;
@@ -448,7 +459,7 @@ function drawArm(ctx, arm, isFront, castGlow, ghostTint) {
     ctx.rotate(ang);
     ctx.fillStyle = isFront ? '#a3683e' : '#73482a';
     ctx.beginPath();
-    ctx.roundRect(-1.5, -3.7, 3.0, 7.4, 1.3);
+    safeRoundRect(ctx, -1.5, -3.7, 3.0, 7.4, 1.3);
     ctx.fill();
     ctx.restore();
   }
@@ -616,7 +627,7 @@ function drawTorso(ctx, pelvis, chest, ghostTint) {
     beltGrad.addColorStop(1, '#582e14');
     ctx.fillStyle = beltGrad;
     ctx.beginPath();
-    ctx.roundRect(-waistW - 0.8, -3.5, waistW * 2 + 1.6, 5.2, 2.0);
+    safeRoundRect(ctx, -waistW - 0.8, -3.5, waistW * 2 + 1.6, 5.2, 2.0);
     ctx.fill();
 
     const buckleGrad = ctx.createLinearGradient(0, -3.8, 6.4, 2.2);
@@ -625,11 +636,11 @@ function drawTorso(ctx, pelvis, chest, ghostTint) {
     buckleGrad.addColorStop(1, '#a86f1c');
     ctx.fillStyle = buckleGrad;
     ctx.beginPath();
-    ctx.roundRect(0.6, -3.8, 5.8, 5.8, 1.6);
+    safeRoundRect(ctx, 0.6, -3.8, 5.8, 5.8, 1.6);
     ctx.fill();
     ctx.fillStyle = '#5a3016';
     ctx.beginPath();
-    ctx.roundRect(2.1, -2.3, 2.8, 2.8, 0.8);
+    safeRoundRect(ctx, 2.1, -2.3, 2.8, 2.8, 0.8);
     ctx.fill();
 
     // Cute 3D-shaded brown leather adventurer hip satchel / pack (iconic original Ari detail!)
@@ -639,12 +650,12 @@ function drawTorso(ctx, pelvis, chest, ghostTint) {
     pouchGrad.addColorStop(1, '#442410');
     ctx.fillStyle = pouchGrad;
     ctx.beginPath();
-    ctx.roundRect(-waistW - 5.2, -4.4, 7.6, 9.2, 2.6);
+    safeRoundRect(ctx, -waistW - 5.2, -4.4, 7.6, 9.2, 2.6);
     ctx.fill();
     // Satchel top flap + tiny brass clasp
     ctx.fillStyle = '#a86a3c';
     ctx.beginPath();
-    ctx.roundRect(-waistW - 5.4, -4.6, 8.0, 3.8, 2.0);
+    safeRoundRect(ctx, -waistW - 5.4, -4.6, 8.0, 3.8, 2.0);
     ctx.fill();
     ctx.fillStyle = '#f8d47b';
     ctx.beginPath();

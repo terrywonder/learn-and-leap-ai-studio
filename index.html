@@ -3,9 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="O.A.I. Malaysia" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="openai-portal-game" content="learn-and-leap">
   <meta name="theme-color" content="#0a1924">
-  <meta name="description" content="100-level 10-world 2.5D fantasy educational platformer for Malaysian students (ages 5-16+, EN/BM/中文), with biome physics mechanics, articulated Ari animation, Rootkeeper boss battles, 60 FPS mobile performance mode, and OpenAI.com.my Portal SDK v3.1.0.">
+  <meta name="description" content="100-level 10-world 2.5D fantasy educational platformer for Malaysian students (ages 5-16+, EN/BM/中文), with biome physics mechanics, articulated Ari animation, Rootkeeper boss battles, 60 FPS mobile performance mode, and OpenAI.com.my Portal SDK v3.2.0.">
   <meta property="og:title" content="Learn & Leap Adventure v15.0 — OpenAI.com.my">
   <meta property="og:description" content="100-level 10-world 2.5D fantasy educational platformer with biome mechanics, articulated heroes, guardian boss battles, and multilingual learning shrines.">
   <title>Learn &amp; Leap Adventure v15.0 — OpenAI.com.my</title>
@@ -106,16 +112,39 @@
       </section>
     </div>
 
-    <div class="touch-controls" id="touchControls" hidden>
+    <!-- Ergonomic Two-Thumb Console Touch Controls (Slide Rocker D-Pad + Curved Action Arc) -->
+    <div class="touch-controls" id="touchControls" hidden aria-label="Touch gameplay controls">
       <div class="touch-left">
-        <button data-control="left" aria-label="Move left"><span class="tc-ico">◀</span><small class="tc-lbl">LEFT</small></button>
-        <button data-control="right" aria-label="Move right"><span class="tc-ico">▶</span><small class="tc-lbl">RIGHT</small></button>
+        <div class="move-pad" id="movePad" role="group" aria-label="Move left or right (slide thumb supported)">
+          <button type="button" class="move-btn move-left" data-control="left" aria-label="Move left">
+            <svg class="tc-svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M15.4 5.3a1.4 1.4 0 0 1 0 2L10.7 12l4.7 4.7a1.4 1.4 0 0 1-2 2l-5.7-5.7a1.4 1.4 0 0 1 0-2l5.7-5.7a1.4 1.4 0 0 1 2 0z"/></svg>
+            <small class="tc-lbl">LEFT</small>
+          </button>
+          <span class="move-divider" aria-hidden="true"></span>
+          <button type="button" class="move-btn move-right" data-control="right" aria-label="Move right">
+            <svg class="tc-svg" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8.6 18.7a1.4 1.4 0 0 1 0-2l4.7-4.7-4.7-4.7a1.4 1.4 0 1 1 2-2l5.7 5.7a1.4 1.4 0 0 1 0 2l-5.7 5.7a1.4 1.4 0 0 1-2 0z"/></svg>
+            <small class="tc-lbl">RIGHT</small>
+          </button>
+        </div>
       </div>
-      <div class="touch-right">
-        <button data-control="dash" class="dash" aria-label="Spirit Dash"><span class="tc-ico">»</span><small class="tc-lbl">DASH</small></button>
-        <button data-control="interact" class="interact" aria-label="Answer Quiz Shrine"><span class="tc-ico">✧</span><small class="tc-lbl">QUIZ</small></button>
-        <button data-control="attack" class="attack" aria-label="Cast Magic"><span class="tc-ico">✦</span><small class="tc-lbl">MAGIC</small></button>
-        <button data-control="jump" class="jump" aria-label="Jump"><span class="tc-ico">↑</span><small class="tc-lbl">JUMP</small></button>
+      <div class="touch-right action-arc" role="group" aria-label="Action buttons">
+        <button type="button" data-control="interact" id="tcInteractBtn" class="arc-btn interact" aria-label="Answer Quiz Shrine or Interact">
+          <svg class="tc-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></svg>
+          <small class="tc-lbl" id="tcInteractLbl">QUIZ</small>
+        </button>
+        <button type="button" data-control="dash" id="tcDashBtn" class="arc-btn dash" aria-label="Spirit Dash">
+          <svg class="tc-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M13 7l5 5-5 5"/></svg>
+          <small class="tc-lbl">DASH</small>
+        </button>
+        <button type="button" data-control="attack" id="tcMagicBtn" class="arc-btn attack" aria-label="Cast Magic">
+          <span class="tc-badge" id="tcMagicCount" aria-hidden="true">0</span>
+          <svg class="tc-svg" viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 2.5L14.8 9.2L21.5 12L14.8 14.8L12 21.5L9.2 14.8L2.5 12L9.2 9.2L12 2.5Z"/></svg>
+          <small class="tc-lbl">MAGIC</small>
+        </button>
+        <button type="button" data-control="jump" id="tcJumpBtn" class="arc-btn jump" aria-label="Jump or Double Jump">
+          <svg class="tc-svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          <small class="tc-lbl">JUMP</small>
+        </button>
       </div>
     </div>
   </div>
@@ -123,7 +152,7 @@
   <div class="outside-note">
     <span>LEARN &amp; LEAP <span class="muted">· v15.0 FULL ADVENTURE · 10 WORLDS · 100 CHAPTERS</span></span>
     <span class="desktop-guide">← → Move · Space Double Jump · Shift Dash · E Shrine · J Magic · Esc Pause</span>
-    <span class="mobile-guide">Tap arrows to move · Double-tap Jump for Spirit Leap · Use top bar for Full Screen</span>
+    <span class="mobile-guide">Slide thumb on Left/Right pad · Tap Jump twice for Double Jump · Use top bar for Full Screen</span>
   </div>
 </main>
 
@@ -132,12 +161,37 @@
 
 <script>
 (function(){
- const show=(msg)=>{const box=document.getElementById('runtimeError');if(box){box.hidden=false;box.style.display='grid';box.textContent='Game could not start: '+msg+' — Open the HTTPS website in Safari or Chrome, and check that the src/ files were uploaded.';}};
- window.addEventListener('error',e=>{if(e.message)show(e.message)});window.addEventListener('unhandledrejection',e=>show(e.reason?.message||String(e.reason)));
- window.addEventListener('load',()=>{setTimeout(()=>{if(!window.__LEAP_DEBUG__)show('Game engine did not initialize. Open the hosted website in Safari or Chrome.')},2500)});
+ // Polyfill CanvasRenderingContext2D.prototype.roundRect for older iPadOS (<15.4) & Android tablets (<Chrome 99)
+ try{
+  if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect){
+   CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,radii){
+    var r=typeof radii==='number'?radii:(Array.isArray(radii)?(Number(radii[0])||0):0);
+    r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));
+    this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();
+    return this;
+   };
+  }
+ }catch(e){}
+ var show=function(msg){
+  // Never cover an already-running game over non-fatal third-party or browser resize events
+  if(window.__LEAP_DEBUG__){try{console.warn('[Learn & Leap]',msg)}catch(e){}return;}
+  if(!msg||/ResizeObserver|Script error/i.test(String(msg)))return;
+  var box=document.getElementById('runtimeError');
+  if(box){
+   box.hidden=false;box.style.display='grid';
+   box.innerHTML='<div style="max-width:440px;text-align:center;line-height:1.55"><h2 style="margin:0 0 10px;font-size:20px;color:#f6d98c">Learn &amp; Leap — Reload Required</h2><p style="margin:0 0 16px;font-size:14px;color:#dcebe4">Game could not start: '+String(msg).replace(/</g,'&lt;')+'</p><button type="button" onclick="location.reload()" style="padding:12px 22px;border-radius:12px;border:2px solid #fff8cc;background:#8ee6a8;color:#0c2b24;font-weight:800;font-size:15px;cursor:pointer">Tap to Reload</button></div>';
+  }
+ };
+ window.addEventListener('error',function(e){if(e&&e.message)show(e.message);});
+ window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;show(r&&r.message?r.message:String(r||''));});
+ window.addEventListener('load',function(){
+  setTimeout(function(){
+   if(!window.__LEAP_DEBUG__)show('Game engine took too long to initialize. Check your internet connection or tap Reload.');
+  },10000);
+ });
 })();
 </script>
-<script src="../shared/portal-sdk.js?v=3.1.0"></script>
+<script src="../shared/portal-sdk.js?v=3.2.0"></script>
 <script src="src/diversity_v13.js"></script><script src="src/world1_v14.js"></script><script src="src/worlds_v15.js"></script><script src="src/curriculum.js"></script><script src="src/levels.js"></script>
 <script type="module" src="src/main.js"></script>
 </body>

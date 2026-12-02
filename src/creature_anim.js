@@ -28,14 +28,17 @@ export function monsterArchetype(speciesIndex) {
  */
 export function evaluateMonsterMotion(enemy, time = 0, player = null, speciesIndex = 1) {
   const e = enemy || { x: 0, phase: 0 };
-  const anim = (e._anim ||= {
-    lastX: e.x,
-    facing: 1,
-    turnScale: 1,
-    lastTime: time,
-    alert: 0,
-    prevHopSin: 0
-  });
+  if (!e._anim) {
+    e._anim = {
+      lastX: e.x,
+      facing: 1,
+      turnScale: 1,
+      lastTime: time,
+      alert: 0,
+      prevHopSin: 0
+    };
+  }
+  const anim = e._anim;
 
   const dt = clamp(anim.lastTime > time ? 0.016 : (time - anim.lastTime) / 1000, 0, 0.06);
   anim.lastTime = time;
@@ -239,7 +242,10 @@ export function evaluateBossMotion(state, time = 0, worldIndex = 0, playerX = 0,
  */
 export function evaluateHeroMotionFX(player, pose, feel = null, time = 0, groundY = null, scratch = null) {
   const p = player || { x: 0, y: 0, h: 62, vx: 0, vy: 0, face: 1, grounded: true, cast: 0, land: 0 };
-  const st = scratch || (p._heroFX ||= { lastFace: p.face || 1, turnScale: 1, lastTime: time });
+  if (!scratch && !p._heroFX) {
+    p._heroFX = { lastFace: p.face || 1, turnScale: 1, lastTime: time };
+  }
+  const st = scratch || p._heroFX;
   const dt = clamp(st.lastTime > time ? 0.016 : (time - st.lastTime) / 1000, 0, 0.06);
   st.lastTime = time;
 

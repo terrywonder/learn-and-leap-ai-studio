@@ -20,7 +20,7 @@ function setBodyState(s){if(typeof document!=='undefined'&&document.body&&docume
 function save(){try{localStorage.setItem('learn-leap-v2-full',JSON.stringify({age:state.age,lang:state.lang,sound:state.sound,progress:state.progress,lastLevels:state.lastLevels}))}catch{}}
 try{const s=JSON.parse(localStorage.getItem('learn-leap-v2-full')||localStorage.getItem('learn-leap-v2-slice')||'null');if(s){if(C.AGE.includes(s.age))state.age=s.age;if(['en','zh','ms'].includes(s.lang))state.lang=s.lang;if(typeof s.sound==='boolean')state.sound=s.sound;state.progress=s.progress||{};state.lastLevels=s.lastLevels||{}}}catch{}
 if(Sfx)Sfx.setEnabled(state.sound);
-function stageComplete(id){return Number(state.progress[state.age]?.[id])>0}function stageStars(id){const v=state.progress[state.age]?.[id];return v===true?1:(Number(v)||0)}function markComplete(id){state.progress[state.age]??={};const stars=1+(state.hearts>=2?1:0)+(V.goalMet(V.objective(id),{coins:state.coins,enemiesDefeated:state.enemiesDefeated,hearts:state.hearts,wrong:state.wrongAnswers,keys:state.keys,elapsed:state.elapsed})?1:0);state.progress[state.age][id]=Math.max(stageStars(id),stars);state.lastLevels[state.age]=Math.min(100,id+1);save()}
+function stageComplete(id){return Number(state.progress[state.age]?.[id])>0}function stageStars(id){const v=state.progress[state.age]?.[id];return v===true?1:(Number(v)||0)}function markComplete(id){if(!state.progress[state.age])state.progress[state.age]={};const stars=1+(state.hearts>=2?1:0)+(V.goalMet(V.objective(id),{coins:state.coins,enemiesDefeated:state.enemiesDefeated,hearts:state.hearts,wrong:state.wrongAnswers,keys:state.keys,elapsed:state.elapsed})?1:0);state.progress[state.age][id]=Math.max(stageStars(id),stars);state.lastLevels[state.age]=Math.min(100,id+1);save()}
 function rand(a,b){return a+Math.random()*(b-a)}function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
 function toast(message){const el=$('toast');if(!el)return;el.textContent=message;el.classList.add('show');state.toastTimer=2.8}
 function audio(freq=540,duration=.08,type='sine'){if(!state.sound)return;try{const A=window.AudioContext||window.webkitAudioContext;const ac=audio.ctx||(audio.ctx=new A);if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(freq,ac.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(80,freq*.65),ac.currentTime+duration);g.gain.setValueAtTime(.065,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+duration);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+duration)}catch{}}
@@ -204,7 +204,9 @@ function toggleSound(){
  syncSoundButton();
 }
 
-function resetKeys(){for(const k in keys)keys[k]=false}
+function safeFocusCanvas(){try{canvas?.focus?.({preventScroll:true})}catch{try{canvas?.focus?.()}catch{}}}
+function clearTouchPressed(){try{document.querySelectorAll('.touch-controls .pressed').forEach(el=>el.classList?.remove('pressed'))}catch{}}
+function resetKeys(){for(const k in keys)keys[k]=false;clearTouchPressed()}
 
 function startLevel(id){
  const data=L.make(id);state.level=id;state.selectedWorld=data.world;state.lastLevels[state.age]=id;save();state.levelData=data;renderer3d.setStage(data);
@@ -225,14 +227,14 @@ function startLevel(id){
  $('screen').hidden=true;$('question').hidden=true;$('hud').hidden=false;$('touchControls').hidden=false;$('hint').hidden=true;
  const mt=$('missionTag');if(mt)mt.hidden=false;
  if(typeof document!=='undefined'&&document.activeElement?.blur)document.activeElement.blur();
- resetKeys();syncSoundButton();updateHUD();canvas.focus({preventScroll:true});
+ resetKeys();syncSoundButton();updateHUD();safeFocusCanvas();
 }
 
 function resume(){
  state.scene='play';setBodyState('playing');
  $('screen').hidden=true;$('hud').hidden=false;$('touchControls').hidden=false;
  const mt=$('missionTag');if(mt)mt.hidden=false;
- resetKeys();syncSoundButton();canvas.focus({preventScroll:true});
+ resetKeys();syncSoundButton();safeFocusCanvas();
 }
 
 function pause(){if(state.scene==='play')showScreen('pause');else if(state.scene==='pause')resume()}
@@ -252,6 +254,8 @@ function updateHUD(){
  $('hudLevel').textContent=`${worldLabel()} · ${String(state.level).padStart(2,'0')}`;
  const task=$('missionTag');
  if(task)task.textContent=V.goalText(V.objective(state.level),state.lang,{coins:state.coins,enemiesDefeated:state.enemiesDefeated,hearts:state.hearts,wrong:state.wrongAnswers,keys:state.keys,elapsed:state.elapsed});
+ const mBadge=$('tcMagicCount');if(mBadge)mBadge.textContent=String(state.energy);
+ const mBtn=$('tcMagicBtn');if(mBtn&&mBtn.classList){if(state.energy>0)mBtn.classList.add('ready');else mBtn.classList.remove('ready');}
 }
 
 function ask(shrine){
@@ -408,29 +412,113 @@ function finish(){
  showScreen('win');
 }
 
+function markTouchActive(){
+ try{if(typeof document!=='undefined'&&document.body&&document.body.classList)document.body.classList.add('touch-active')}catch{}
+}
 function bindTouch(){
+ const usePointer=typeof window!=='undefined'&&typeof window.PointerEvent!=='undefined';
+ if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){
+  window.addEventListener('touchstart',markTouchActive,{passive:true});
+  if(usePointer)window.addEventListener('pointerdown',e=>{if(e&&e.pointerType==='touch')markTouchActive()},{passive:true});
+ }
+ // 1. Ergonomic Slide-Enabled Left/Right Movement Rocker Pad
+ const movePad=$('movePad');
+ const leftBtn=document.querySelectorAll('[data-control="left"]')[0]||null;
+ const rightBtn=document.querySelectorAll('[data-control="right"]')[0]||null;
+ const setMoveDir=(dir)=>{
+  keys.left=(dir==='left');
+  keys.right=(dir==='right');
+  if(leftBtn&&leftBtn.classList){if(dir==='left')leftBtn.classList.add('pressed');else leftBtn.classList.remove('pressed')}
+  if(rightBtn&&rightBtn.classList){if(dir==='right')rightBtn.classList.add('pressed');else rightBtn.classList.remove('pressed')}
+ };
+ if(movePad){
+  let padPointer=null;
+  const applyPadX=(clientX)=>{
+   const rect=movePad.getBoundingClientRect?.();
+   if(!rect||rect.width<=0)return;
+   setMoveDir(clientX<rect.left+rect.width*0.5?'left':'right');
+  };
+  if(usePointer){
+   movePad.addEventListener('pointerdown',e=>{
+    e.preventDefault();markTouchActive();if(state.scene!=='play')return;
+    padPointer=e.pointerId;
+    try{movePad.setPointerCapture?.(e.pointerId)}catch{}
+    applyPadX(e.clientX);
+   });
+   movePad.addEventListener('pointermove',e=>{
+    if(padPointer===null||e.pointerId!==padPointer)return;
+    e.preventDefault();if(state.scene!=='play'){padPointer=null;setMoveDir(null);return}
+    applyPadX(e.clientX);
+   });
+   const endPad=e=>{
+    if(padPointer===null||(e.pointerId!==undefined&&e.pointerId!==padPointer))return;
+    e.preventDefault();padPointer=null;
+    try{movePad.releasePointerCapture?.(e.pointerId)}catch{}
+    setMoveDir(null);
+   };
+   ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>movePad.addEventListener(ev,endPad));
+  }else{
+   let padTouchId=null;
+   movePad.addEventListener('touchstart',e=>{
+    e.preventDefault();markTouchActive();if(state.scene!=='play')return;
+    const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+    padTouchId=t.identifier;applyPadX(t.clientX);
+   },{passive:false});
+   movePad.addEventListener('touchmove',e=>{
+    if(padTouchId===null)return;
+    for(const t of e.changedTouches||[]){if(t.identifier===padTouchId){e.preventDefault();if(state.scene==='play')applyPadX(t.clientX);else{padTouchId=null;setMoveDir(null)}break}}
+   },{passive:false});
+   const endTouch=e=>{
+    if(padTouchId===null)return;
+    for(const t of e.changedTouches||[]){if(t.identifier===padTouchId){e.preventDefault();padTouchId=null;setMoveDir(null);break}}
+   };
+   ['touchend','touchcancel'].forEach(ev=>movePad.addEventListener(ev,endTouch,{passive:false}));
+  }
+ }
+ // 2. Independent Multi-Touch Curved Action Arc Buttons (Jump, Magic, Dash, Quiz/Act)
  document.querySelectorAll('[data-control]').forEach(b=>{
-  const k=b.dataset.control;let activePointer=null;
-  const down=e=>{
-   e.preventDefault();if(state.scene!=='play')return;activePointer=e.pointerId;
-   try{b.setPointerCapture?.(e.pointerId)}catch{}
-   b.classList.add('pressed');
+  const k=b.dataset.control;
+  if(movePad&&(k==='left'||k==='right'))return;
+  let activeId=null;
+  const triggerDown=()=>{
+   markTouchActive();if(state.scene!=='play')return false;
+   b.classList?.add('pressed');
    if(k==='jump')doJump();
    else if(k==='attack')cast();
    else if(k==='interact')interact();
    else if(k==='dash')doDash();
    else keys[k]=true;
+   return true;
   };
-  const up=e=>{
-   if(activePointer!==null&&e.pointerId!==undefined&&e.pointerId!==activePointer)return;
-   e.preventDefault();activePointer=null;
-   try{b.releasePointerCapture?.(e.pointerId)}catch{}
-   b.classList.remove('pressed');
+  const triggerUp=()=>{
+   b.classList?.remove('pressed');
    if(k==='left'||k==='right')keys[k]=false;
    if(k==='jump'&&Feel)Feel.applyVariableJumpCut(state.player);
   };
-  b.addEventListener('pointerdown',down);
-  ['pointerup','pointercancel'].forEach(ev=>b.addEventListener(ev,up));
+  if(usePointer){
+   b.addEventListener('pointerdown',e=>{
+    e.preventDefault();if(!triggerDown())return;
+    activeId=e.pointerId;
+    try{b.setPointerCapture?.(e.pointerId)}catch{}
+   });
+   const up=e=>{
+    if(activeId===null||(e.pointerId!==undefined&&e.pointerId!==activeId))return;
+    e.preventDefault();activeId=null;
+    try{b.releasePointerCapture?.(e.pointerId)}catch{}
+    triggerUp();
+   };
+   ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,up));
+  }else{
+   b.addEventListener('touchstart',e=>{
+    e.preventDefault();const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+    if(!triggerDown())return;activeId=t.identifier;
+   },{passive:false});
+   const upTouch=e=>{
+    if(activeId===null)return;
+    for(const t of e.changedTouches||[]){if(t.identifier===activeId){e.preventDefault();activeId=null;triggerUp();break}}
+   };
+   ['touchend','touchcancel'].forEach(ev=>b.addEventListener(ev,upTouch,{passive:false}));
+  }
  });
 }
 bindTouch();
@@ -638,11 +726,23 @@ function update(dt){
  let hint='';
  const shrine=d.shrines.find(q=>!q.done&&Math.abs(q.x-p.x)<145);
  const lever=(d.v14?.switches||d.v15?.switches||[]).find(q=>Math.abs(q.x-p.x)<122);
+ const nearGate=Math.abs(p.x-(d.length-165))<220;
  if(shrine)hint=`${subjectSymbol[shrine.subject]} ${txt('shrine')} · ${tr(C.SUBJECT_LABELS[shrine.subject])}`;
  else if(lever)hint=tr(d.subtitle)+' · E / ✧';
- else if(Math.abs(p.x-(d.length-165))<220)hint=txt('gate');
+ else if(nearGate)hint=txt('gate');
  else if(d.boss&&s.keys===4&&s.bossHp>0&&Math.abs(p.x-d.bossX)<590)hint=txt('boss');
  $('hint').textContent=hint;$('hint').hidden=!hint;
+ const iBtn=$('tcInteractBtn');
+ if(iBtn&&iBtn.classList){
+  const canAct=Boolean(shrine||lever||(nearGate&&s.keys===4&&(!d.boss||s.bossHp===0)));
+  if(canAct)iBtn.classList.add('highlight');else iBtn.classList.remove('highlight');
+  const iLbl=$('tcInteractLbl');
+  if(iLbl)iLbl.textContent=shrine?'QUIZ':lever?'ACT':(nearGate&&s.keys===4)?'OPEN':'QUIZ';
+ }
+ const dBtn=$('tcDashBtn');
+ if(dBtn&&dBtn.classList){
+  if(s.feel&&s.feel.dashCooldown>0)dBtn.classList.add('cooling');else dBtn.classList.remove('cooling');
+ }
  if(p.x>d.length-230&&s.keys===4&&(!d.boss||s.bossHp===0)&&p.y<d.ground)finish();
 }
 
@@ -677,4 +777,5 @@ function init(){
 }
 init();
 window.__LEAP_DEBUG__={state,startLevel,interact,cast,doDash,answer,update,showScreen,getRenderer:()=>renderer3d.getDiagnostics(),getEngine:()=>renderer3d};
+try{const errBox=$('runtimeError');if(errBox){errBox.hidden=true;errBox.style.display='none'}}catch{}
 })();

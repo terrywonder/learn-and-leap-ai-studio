@@ -37,12 +37,28 @@ if(typeof window!=='undefined')window.__LEAP_READY__=ready;
 function color(world){return [['#8dd4bd','#b8df75','#fff0b4'],['#c6b5ed','#97afff','#dfbbff'],['#a7d9ff','#cbe8b5','#fff4bd'],['#ffb07e','#d7aa54','#ffd7a5'],['#c4f1f7','#a8dbec','#efffff'],['#9eddd4','#64cfc6','#feeab9'],['#c8c2f1','#b6d8cb','#ffd8a3'],['#9ea6e0','#93c1b1','#dfeccb'],['#aea7f5','#b0bfed','#fff7c7'],['#edc9e5','#cbb7ef','#ffe6bb']][world]}
 function pathRound(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 export class PainterWorld{
- constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});if(!this.ctx)throw Error('Canvas 2D not supported');this.canvas.width=WIDTH;this.canvas.height=HEIGHT;this.stage=null;this.stageId=null;this.wave=0;this.sparkles=[];this.lastT=0;this.graphics='Cinematic painterly 2.5D AAA';this.fitWorld=0;this._bossPulsePrevious=0;this._bossRecoveryStart=-1;this.frames=0;this.sceneObjects=0;this.extraBloom=!matchMedia('(prefers-reduced-motion: reduce)').matches;this.heroMixer=new HeroAnimationMixer();this.bossMixer=new RootkeeperAnimationMixer();this.footstepVisuals=[];this.debugCharacter=false;this.vfx=new AAAVisualEngine();
+ constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false})||canvas.getContext('2d');if(!this.ctx)throw Error('Canvas 2D not supported');this.canvas.width=WIDTH;this.canvas.height=HEIGHT;this.stage=null;this.stageId=null;this.wave=0;this.sparkles=[];this.lastT=0;this.graphics='Cinematic painterly 2.5D AAA';this.fitWorld=0;this._bossPulsePrevious=0;this._bossRecoveryStart=-1;this.frames=0;this.sceneObjects=0;this.extraBloom=typeof matchMedia==='function'?!matchMedia('(prefers-reduced-motion: reduce)').matches:true;this.heroMixer=new HeroAnimationMixer();this.bossMixer=new RootkeeperAnimationMixer();this.footstepVisuals=[];this.debugCharacter=false;this.vfx=new AAAVisualEngine();
   const isMobile=typeof navigator!=='undefined'&&((navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=4)||/Mobi|Android|Tablet|iPad|iPhone/i.test(navigator.userAgent||''));
   this.perfMode=typeof localStorage!=='undefined'&&localStorage.getItem('leap-perf')!==null?(localStorage.getItem('leap-perf')==='1'):isMobile;
   this._lastFpsCheck=0;this._fpsFrames=0;
+  this.gfxMode='balanced';this._renderScale=1;
+  this.applyPortalGraphicsMode=(mode)=>{
+   const portal=typeof window!=='undefined'?window.OpenAIPortal:null;
+   const m=mode||portal?.getGraphicsMode?.()||(this.perfMode?'eco':'balanced');
+   this.gfxMode=m;
+   this.perfMode=(m==='eco');
+   this.extraBloom=(m==='high');
+   this.graphics=m==='eco'?'Cinematic 2.5D · Eco':m==='high'?'Cinematic 2.5D · Ultra Vector':'Cinematic 2.5D · Standard';
+   const scale=portal?(m==='eco'?0.65:m==='high'?1.5:1.0):1.0;
+   this._renderScale=scale;
+   const targetW=Math.round(WIDTH*scale),targetH=Math.round(HEIGHT*scale);
+   if(this.canvas&&(this.canvas.width!==targetW||this.canvas.height!==targetH)){this.canvas.width=targetW;this.canvas.height=targetH;}
+   if(this.ctx){this.ctx.imageSmoothingEnabled=true;try{this.ctx.imageSmoothingQuality=m==='eco'?'low':m==='balanced'?'medium':'high';}catch(e){}}
+  };
+  this.applyPortalGraphicsMode();
+  if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){window.addEventListener('oai:graphics-mode-change',(ev)=>{this.applyPortalGraphicsMode(ev?.detail?.mode);});}
  }
- togglePerfMode(){this.perfMode=!this.perfMode;try{localStorage.setItem('leap-perf',this.perfMode?'1':'0')}catch(e){}return this.perfMode;}
+ togglePerfMode(){this.perfMode=!this.perfMode;try{localStorage.setItem('leap-perf',this.perfMode?'1':'0');if(typeof window!=='undefined'&&window.OpenAIPortal?.setGraphicsMode){window.OpenAIPortal.setGraphicsMode(this.perfMode?'eco':'high',{silent:true});}}catch(e){}return this.perfMode;}
  setStage(d){if(!d)return;this.stage=d;this.stageId=d.id;this.fitWorld=d.world;this._bossPulsePrevious=0;this._bossRecoveryStart=-1;this.heroMixer.reset();this.bossMixer.reset();this.footstepVisuals=[];const rnd=()=>hash(d.id*27+this.sparkles.length*19);this.sparkles=Array.from({length:150},(_,i)=>({x:(hash(d.id*3+i*17)*d.length),y:110+hash(i*21+d.id)*460,r:1+hash(i*11)*3,p:i*.58}));this.sceneObjects=d.platforms.length+d.enemies.length+d.coins.length+d.shrines.length+(d.boss?1:0)}
  drawImage(img,x,y,w,h){if((img?.naturalWidth||img?.width)&&w>0&&h>0)this.ctx.drawImage(img,x,y,w,h)}
  drawFill(x,y,w,h,a,b){const c=this.ctx,g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(x,y,w,h)}
@@ -456,29 +472,32 @@ const c=this.ctx;const sym={math:'∑',english:'Aa',science:'⚗',general:'✧'}
  }
  fogForeground(t){const c=this.ctx;const a=c.createLinearGradient(0,500,0,720);a.addColorStop(0,'#a0e9d300');a.addColorStop(.77,'#99edd10d');a.addColorStop(1,'#072d2966');c.fillStyle=a;c.fillRect(0,500,WIDTH,220);const b=c.createRadialGradient(640,310,430,640,310,900);b.addColorStop(0,'#101e1700');b.addColorStop(1,'#081a2875');c.fillStyle=b;c.fillRect(0,0,WIDTH,HEIGHT)}
  frame(state,time){const ctx=this.ctx;if(!this.ctx)return;this.frames++;this.wave=time*.002;const allowed=['play','question','answering','pause','win','dead'];const demo=!allowed.includes(state.scene),d=demo?this.stage:state.levelData;if(!d)return;if(this.stageId!==d.id)this.setStage(d);const demoPan=demo?Math.sin(time*.00028)*140+160:0;const camera=demo?demoPan:state.camera;
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=this.perfMode?'low':'medium';if(!this._lastFpsCheck)this._lastFpsCheck=time;this._fpsFrames++;if(time-this._lastFpsCheck>3000){const fps=(this._fpsFrames*1000)/(time-this._lastFpsCheck);if(fps<30&&!this.perfMode){this.perfMode=true;try{localStorage.setItem('leap-perf','1')}catch(e){}}this._lastFpsCheck=time;this._fpsFrames=0;}
+ ctx.save();const rs=this._renderScale||1;ctx.setTransform(rs,0,0,rs,0,0);ctx.imageSmoothingEnabled=true;try{ctx.imageSmoothingQuality=this.gfxMode==='eco'?'low':this.gfxMode==='high'?'high':'medium';}catch(e){}if(!this._lastFpsCheck)this._lastFpsCheck=time;this._fpsFrames++;if(time-this._lastFpsCheck>3000){const fps=(this._fpsFrames*1000)/(time-this._lastFpsCheck);if(fps<30&&!this.perfMode){this.perfMode=true;try{localStorage.setItem('leap-perf','1')}catch(e){}}this._lastFpsCheck=time;this._fpsFrames=0;}
  // Apply trauma-squared camera shake in gameplay
  const shakeX=!demo&&state.feel?Math.sin(time*.067)*(state.feel.trauma*state.feel.trauma*14):(!demo&&state.shake>0?Math.sin(time*.07)*state.shake*.5:0);
  const shakeY=!demo&&state.feel?Math.cos(time*.089)*(state.feel.trauma*state.feel.trauma*10):(!demo&&state.shake>0?Math.cos(time*.09)*state.shake*.35:0);
  if(shakeX||shakeY)ctx.translate(shakeX,shakeY);
  this.background(d.world,camera,time);
- this.vfx.drawVolumetricRays(ctx,d.world,camera,time,this.perfMode);
- if(!d.v14)this.stageAtmosphere(d,camera,time);
- this.vfx.drawAmbientLife(ctx,d,camera,time,this.perfMode);
+ if(this.gfxMode!=='eco')this.vfx.drawVolumetricRays(ctx,d.world,camera,time,this.perfMode);
+ if(!d.v14&&this.gfxMode!=='eco')this.stageAtmosphere(d,camera,time);
+ if(this.gfxMode!=='eco')this.vfx.drawAmbientLife(ctx,d,camera,time,this.perfMode);
  this.layeredForest(camera,d,time);this.ground(d,camera);this.platforms(d,camera,time);this.decorations(d,camera,time);
  this.vfx.drawAdventureBeacons(ctx,d,state,camera,time);
  this.drawCoins(d,camera,time);this.drawShrines(d,camera,time);this.drawGate(d,camera,state,time);this.drawEnemies(d,camera,time,state);
  this.vfx.drawEnemyKOGhosts(ctx,state,camera,ready);
  this.drawBoss(d,camera,time,state);
  this.vfx.drawHeroAuraAndEffects(ctx,state,camera,time,ready);
- this.actor(state,camera,time);this.projectiles(state,camera,time);this.particles(camera,state,time);
+ this.actor(state,camera,time);this.projectiles(state,camera,time);if(this.gfxMode!=='eco')this.particles(camera,state,time);
  this.vfx.drawCallouts(ctx,state,camera);
- this.fogForeground(time);if(d.world===0&&d.id===3)this.drawMistwalkWaterline(time);if(d.world===0){if(d.v14)WorldOneArt.foreground(ctx,d,camera,time);else this.worldOneForeground(time,camera);}
+ if(this.gfxMode!=='eco')this.fogForeground(time);if(d.world===0&&d.id===3)this.drawMistwalkWaterline(time);if(d.world===0){if(d.v14)WorldOneArt.foreground(ctx,d,camera,time);else this.worldOneForeground(time,camera);}
+ if(this.gfxMode==='high'){ctx.save();ctx.globalCompositeOperation='screen';const sun=ctx.createRadialGradient(WIDTH*0.78,HEIGHT*0.14,20,WIDTH*0.78,HEIGHT*0.18,520);sun.addColorStop(0,'rgba(255,248,196,0.28)');sun.addColorStop(0.55,'rgba(125,211,252,0.10)');sun.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=sun;ctx.fillRect(0,0,WIDTH,HEIGHT);ctx.restore();}
  this.vfx.drawCinematicFraming(ctx,d,camera,time);
  ctx.restore();
  // Screen-space overlays (unshaken HUD/compass/boss bar/vignette)
+ ctx.save();ctx.setTransform(rs,0,0,rs,0,0);
  this.vfx.drawHitVignette(ctx,state);
  this.vfx.drawCinematicOverlays(ctx,d,state,time);
+ ctx.restore();
  }
  worldOneForeground(t,cam){const c=this.ctx,ferns=ready('world1-v6/ferns-and-blossoms.png'),vines=ready('world1-v6/cascade-vines.png');if(!ferns)return;
   // Edge framing uses subdued translucent foreground, preserving enemy readability.

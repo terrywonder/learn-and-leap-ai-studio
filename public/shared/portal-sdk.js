@@ -17,6 +17,10 @@
   const SLUG_STORAGE_KEY = 'slug-math-v1';
   const SCIENCE_STORAGE_KEY = 'science-quest-v1';
   const TANKMATH_STORAGE_KEY = 'tankmath_save_v1';
+  const SKYGRAMMAR_STORAGE_KEY = 'sky-grammar-1945-v1';
+  const RAILKATA_STORAGE_KEY = 'rail-kata-v1';
+  const KILATSONIC_STORAGE_KEY = 'kilat-sonic-v1';
+  const GRAPHICS_STORAGE_KEY = 'oai_graphics_mode_v1';
   let isApplyingStorageSync = false;
 
   const AVATARS = ['🧑‍🎓', '🧙‍♂️', '🦸‍♀️', '🥷', '🧑‍🚀', '🦊', '🐯', '🐉', '⚡', '🌟', '🛡️', '🤖'];
@@ -427,6 +431,60 @@
       heroSprite: null
     },
     {
+      id: 'sky-grammar-1945',
+      title: 'Sky Grammar — Air Squadron',
+      genre: 'Arcade Air Grammar Shooter',
+      category: 'language',
+      status: 'live',
+      path: './games/sky-grammar/index.html',
+      storageKey: SKYGRAMMAR_STORAGE_KEY,
+      maxLevels: 12,
+      maxStars: 36,
+      icon: '✈️',
+      accentColor: '#38bdf8',
+      badgeText: 'AIR SQUADRON · 12 MISSIONS',
+      subjects: ['English', 'CEFR Grammar', 'Verb Tenses', 'Sentence Structure', 'KSSR & KSSM'],
+      description: 'Pilot 3 classic fighter planes across 12 Pacific missions, breach Sky Dreadnought bosses via paused MOE English grammar checkpoints, and climb 7 Squadron Ranks!',
+      coverImage: '/assets/games/sky-grammar-scene.jpg?v=3.2.3',
+      heroSprite: null
+    },
+    {
+      id: 'rail-kata',
+      title: 'Rail Kata: Malaysia Express',
+      genre: 'Malaysian Railway Word Arcade',
+      category: 'language',
+      status: 'live',
+      path: './games/rail-kata/index.html',
+      storageKey: RAILKATA_STORAGE_KEY,
+      maxLevels: 12,
+      maxStars: 36,
+      icon: '🚆',
+      accentColor: '#10b981',
+      badgeText: 'BM EXPRESS · 12 ROUTES',
+      subjects: ['Bahasa Melayu', 'Tatabahasa', 'Imbuhan', 'Peribahasa', 'KSSR, KSSM & SPM'],
+      description: 'Command 3 Malaysian express trains across 12 scenic state routes, flip paused Bahasa Melayu signal gates (BM/EN/中文), and climb 7 Station Master Ranks!',
+      coverImage: '/assets/games/rail-kata-scene.jpg?v=3.2.5',
+      heroSprite: null
+    },
+    {
+      id: 'kilat-sonic',
+      title: 'Kilat Kancil: Sonic Dash',
+      genre: 'Supersonic Sejarah & STEM Platformer',
+      category: 'sejarah',
+      status: 'live',
+      path: './games/kilat-sonic/index.html',
+      storageKey: KILATSONIC_STORAGE_KEY,
+      maxLevels: 12,
+      maxStars: 36,
+      icon: '⚡',
+      accentColor: '#2563eb',
+      badgeText: 'SONIC SEJARAH · 12 ACTS',
+      subjects: ['Sejarah', 'Malaysian Heritage', 'Civics', 'STEM Velocity', 'KSSR, KSSM & SPM'],
+      description: 'Sprint with 3 Malaysian wildlife speedsters through 360° checkered loops, Golden Rings & 12 distinct Malaysian Acts! Master paused MOE Sejarah & STEM checkpoints (EN/BM/中文) and defeat Dr. Kabut Hover-Pod Bosses!',
+      coverImage: '/assets/games/kilat-sonic-scene.jpg?v=3.2.6',
+      heroSprite: null
+    },
+    {
       id: 'kata-warrior-bm',
       title: 'Kata Warrior: Legenda Bahasa',
       genre: 'Action Word RPG',
@@ -556,21 +614,60 @@
 
   // Peer scholars for realistic Malaysian leaderboard competition
   const BASE_SCHOLARS = [
-    { id: 'peer_1', name: 'Nurul Aina', avatar: '🦸‍♀️', state: 'Selangor', school: 'SMK Subang Utama', ageBand: '16+', leapXp: 2450, titanXp: 1800, voxelXp: 2200, floraXp: 2350, slugXp: 2150, scienceXp: 2280, tankXp: 2190, leapStars: 36, titanStars: 28, voxelStars: 32, floraStars: 34, slugStars: 15, scienceStars: 42, tankStars: 24 },
-    { id: 'peer_2', name: 'Ahmad Rayyan', avatar: '🧙‍♂️', state: 'Kuala Lumpur', school: 'SK Taman Tun Dr Ismail', ageBand: '10-12', leapXp: 2100, titanXp: 1800, voxelXp: 1950, floraXp: 2050, slugXp: 1920, scienceXp: 2010, tankXp: 1960, leapStars: 31, titanStars: 27, voxelStars: 29, floraStars: 30, slugStars: 14, scienceStars: 38, tankStars: 21 },
-    { id: 'peer_3', name: 'Siti Humaira', avatar: '🌟', state: 'Johor', school: 'SMK Sultan Ismail', ageBand: '13-15', leapXp: 1920, titanXp: 1800, voxelXp: 1750, floraXp: 1850, slugXp: 1760, scienceXp: 1840, tankXp: 1780, leapStars: 28, titanStars: 26, voxelStars: 25, floraStars: 27, slugStars: 13, scienceStars: 33, tankStars: 19 },
-    { id: 'peer_4', name: 'Brendan Lim', avatar: '🐉', state: 'Penang', school: 'SJK(C) Chung Hwa', ageBand: '10-12', leapXp: 1750, titanXp: 1450, voxelXp: 1600, floraXp: 1680, slugXp: 1580, scienceXp: 1640, tankXp: 1590, leapStars: 25, titanStars: 21, voxelStars: 24, floraStars: 24, slugStars: 12, scienceStars: 29, tankStars: 17 },
-    { id: 'peer_5', name: 'Harith Iskandar', avatar: '🥷', state: 'Perak', school: 'SMK Anderson Ipoh', ageBand: '16+', leapXp: 1400, titanXp: 1350, voxelXp: 1500, floraXp: 1450, slugXp: 1390, scienceXp: 1420, tankXp: 1380, leapStars: 20, titanStars: 19, voxelStars: 22, floraStars: 21, slugStars: 11, scienceStars: 25, tankStars: 15 },
-    { id: 'peer_6', name: 'Mei Ling Tan', avatar: '🦊', state: 'Sarawak', school: 'SMK Green Road Kuching', ageBand: '13-15', leapXp: 1200, titanXp: 1100, voxelXp: 1300, floraXp: 1250, slugXp: 1180, scienceXp: 1220, tankXp: 1170, leapStars: 18, titanStars: 16, voxelStars: 18, floraStars: 18, slugStars: 10, scienceStars: 21, tankStars: 13 },
-    { id: 'peer_7', name: 'Kavitha R.', avatar: '⚡', state: 'Negeri Sembilan', school: 'SMK King George V', ageBand: '16+', leapXp: 950, titanXp: 900, voxelXp: 1100, floraXp: 1050, slugXp: 980, scienceXp: 1040, tankXp: 990, leapStars: 14, titanStars: 13, voxelStars: 15, floraStars: 15, slugStars: 9, scienceStars: 18, tankStars: 11 },
-    { id: 'peer_8', name: 'Adam Danial', avatar: '🧑‍🚀', state: 'Kedah', school: 'SK Sultanah Asma', ageBand: '7-9', leapXp: 750, titanXp: 650, voxelXp: 900, floraXp: 820, slugXp: 790, scienceXp: 810, tankXp: 770, leapStars: 11, titanStars: 9, voxelStars: 12, floraStars: 11, slugStars: 8, scienceStars: 14, tankStars: 9 },
-    { id: 'peer_9', name: 'Faris Zulkifli', avatar: '🐯', state: 'Pahang', school: 'SK Indera Mahkota', ageBand: '10-12', leapXp: 550, titanXp: 400, voxelXp: 700, floraXp: 640, slugXp: 610, scienceXp: 620, tankXp: 580, leapStars: 8, titanStars: 6, voxelStars: 10, floraStars: 9, slugStars: 6, scienceStars: 11, tankStars: 7 },
-    { id: 'peer_10', name: 'Chong Wei Jie', avatar: '🤖', state: 'Melaka', school: 'SMJK Yok Bin', ageBand: '13-15', leapXp: 350, titanXp: 250, voxelXp: 500, floraXp: 450, slugXp: 430, scienceXp: 440, tankXp: 410, leapStars: 5, titanStars: 4, voxelStars: 7, floraStars: 6, slugStars: 5, scienceStars: 8, tankStars: 5 },
-    { id: 'peer_11', name: 'Zara Sofea', avatar: '🛡️', state: 'Sabah', school: 'SK Sri Gaya', ageBand: '7-9', leapXp: 250, titanXp: 150, voxelXp: 350, floraXp: 300, slugXp: 290, scienceXp: 310, tankXp: 280, leapStars: 4, titanStars: 2, voxelStars: 5, floraStars: 4, slugStars: 3, scienceStars: 5, tankStars: 3 }
+    { id: 'peer_1', name: 'Nurul Aina', avatar: '🦸‍♀️', state: 'Selangor', school: 'SMK Subang Utama', ageBand: '16+', leapXp: 2450, titanXp: 1800, voxelXp: 2200, floraXp: 2350, slugXp: 2150, scienceXp: 2280, tankXp: 2190, skyXp: 2240, railXp: 2260, kilatXp: 2280, leapStars: 36, titanStars: 28, voxelStars: 32, floraStars: 34, slugStars: 15, scienceStars: 42, tankStars: 24, skyStars: 30, railStars: 28, kilatStars: 29 },
+    { id: 'peer_2', name: 'Ahmad Rayyan', avatar: '🧙‍♂️', state: 'Kuala Lumpur', school: 'SK Taman Tun Dr Ismail', ageBand: '10-12', leapXp: 2100, titanXp: 1800, voxelXp: 1950, floraXp: 2050, slugXp: 1920, scienceXp: 2010, tankXp: 1960, skyXp: 1990, railXp: 2020, kilatXp: 2040, leapStars: 31, titanStars: 27, voxelStars: 29, floraStars: 30, slugStars: 14, scienceStars: 38, tankStars: 21, skyStars: 27, railStars: 26, kilatStars: 27 },
+    { id: 'peer_3', name: 'Siti Humaira', avatar: '🌟', state: 'Johor', school: 'SMK Sultan Ismail', ageBand: '13-15', leapXp: 1920, titanXp: 1800, voxelXp: 1750, floraXp: 1850, slugXp: 1760, scienceXp: 1840, tankXp: 1780, skyXp: 1810, railXp: 1850, kilatXp: 1860, leapStars: 28, titanStars: 26, voxelStars: 25, floraStars: 27, slugStars: 13, scienceStars: 33, tankStars: 19, skyStars: 24, railStars: 23, kilatStars: 24 },
+    { id: 'peer_4', name: 'Brendan Lim', avatar: '🐉', state: 'Penang', school: 'SJK(C) Chung Hwa', ageBand: '10-12', leapXp: 1750, titanXp: 1450, voxelXp: 1600, floraXp: 1680, slugXp: 1580, scienceXp: 1640, tankXp: 1590, skyXp: 1620, railXp: 1650, kilatXp: 1660, leapStars: 25, titanStars: 21, voxelStars: 24, floraStars: 24, slugStars: 12, scienceStars: 29, tankStars: 17, skyStars: 21, railStars: 21, kilatStars: 22 },
+    { id: 'peer_5', name: 'Harith Iskandar', avatar: '🥷', state: 'Perak', school: 'SMK Anderson Ipoh', ageBand: '16+', leapXp: 1400, titanXp: 1350, voxelXp: 1500, floraXp: 1450, slugXp: 1390, scienceXp: 1420, tankXp: 1380, skyXp: 1410, railXp: 1440, kilatXp: 1450, leapStars: 20, titanStars: 19, voxelStars: 22, floraStars: 21, slugStars: 11, scienceStars: 25, tankStars: 15, skyStars: 18, railStars: 18, kilatStars: 19 },
+    { id: 'peer_6', name: 'Mei Ling Tan', avatar: '🦊', state: 'Sarawak', school: 'SMK Green Road Kuching', ageBand: '13-15', leapXp: 1200, titanXp: 1100, voxelXp: 1300, floraXp: 1250, slugXp: 1180, scienceXp: 1220, tankXp: 1170, skyXp: 1200, railXp: 1230, kilatXp: 1240, leapStars: 18, titanStars: 16, voxelStars: 18, floraStars: 18, slugStars: 10, scienceStars: 21, tankStars: 13, skyStars: 16, railStars: 15, kilatStars: 16 },
+    { id: 'peer_7', name: 'Kavitha R.', avatar: '⚡', state: 'Negeri Sembilan', school: 'SMK King George V', ageBand: '16+', leapXp: 950, titanXp: 900, voxelXp: 1100, floraXp: 1050, slugXp: 980, scienceXp: 1040, tankXp: 990, skyXp: 1020, railXp: 1040, kilatXp: 1050, leapStars: 14, titanStars: 13, voxelStars: 15, floraStars: 15, slugStars: 9, scienceStars: 18, tankStars: 11, skyStars: 14, railStars: 13, kilatStars: 14 },
+    { id: 'peer_8', name: 'Adam Danial', avatar: '🧑‍🚀', state: 'Kedah', school: 'SK Sultanah Asma', ageBand: '7-9', leapXp: 750, titanXp: 650, voxelXp: 900, floraXp: 820, slugXp: 790, scienceXp: 810, tankXp: 770, skyXp: 800, railXp: 820, kilatXp: 830, leapStars: 11, titanStars: 9, voxelStars: 12, floraStars: 11, slugStars: 8, scienceStars: 14, tankStars: 9, skyStars: 11, railStars: 11, kilatStars: 12 },
+    { id: 'peer_9', name: 'Faris Zulkifli', avatar: '🐯', state: 'Pahang', school: 'SK Indera Mahkota', ageBand: '10-12', leapXp: 550, titanXp: 400, voxelXp: 700, floraXp: 640, slugXp: 610, scienceXp: 620, tankXp: 580, skyXp: 600, railXp: 620, kilatXp: 630, leapStars: 8, titanStars: 6, voxelStars: 10, floraStars: 9, slugStars: 6, scienceStars: 11, tankStars: 7, skyStars: 8, railStars: 8, kilatStars: 9 },
+    { id: 'peer_10', name: 'Chong Wei Jie', avatar: '🤖', state: 'Melaka', school: 'SMJK Yok Bin', ageBand: '13-15', leapXp: 350, titanXp: 250, voxelXp: 500, floraXp: 450, slugXp: 430, scienceXp: 440, tankXp: 410, skyXp: 425, railXp: 445, kilatXp: 455, leapStars: 5, titanStars: 4, voxelStars: 7, floraStars: 6, slugStars: 5, scienceStars: 8, tankStars: 5, skyStars: 6, railStars: 6, kilatStars: 7 },
+    { id: 'peer_11', name: 'Zara Sofea', avatar: '🛡️', state: 'Sabah', school: 'SK Sri Gaya', ageBand: '7-9', leapXp: 250, titanXp: 150, voxelXp: 350, floraXp: 300, slugXp: 290, scienceXp: 310, tankXp: 280, skyXp: 295, railXp: 310, kilatXp: 320, leapStars: 4, titanStars: 2, voxelStars: 5, floraStars: 4, slugStars: 3, scienceStars: 5, tankStars: 3, skyStars: 4, railStars: 4, kilatStars: 5 }
   ];
 
   // Daily Quests Definition
   const DAILY_QUESTS = [
+    {
+      id: 'quest_kilat_sonic',
+      title: 'Clear 6 Star Post Quizzes in Kilat Kancil: Sonic Dash',
+      subtitle: 'Dash through 360° loops across 12 Malaysian Acts & master MOE Sejarah & STEM!',
+      icon: '⚡',
+      color: 'blue',
+      xpReward: 250,
+      target: 6,
+      gameLink: './games/kilat-sonic/index.html',
+      gameName: 'Kilat Dash',
+      getValue: (stats) => stats.games['kilat-sonic'] ? Math.max(stats.games['kilat-sonic'].questionsSolved || 0, (stats.games['kilat-sonic'].levelsCompleted || 0) * 3) : 0,
+      unit: 'Star Posts cleared'
+    },
+    {
+      id: 'quest_rail_kata',
+      title: 'Flip 6 BM Signal Switches in Rail Kata',
+      subtitle: 'Guide Malaysia Express trains across 12 state routes by mastering Bahasa Melayu!',
+      icon: '🚆',
+      color: 'emerald',
+      xpReward: 250,
+      target: 6,
+      gameLink: './games/rail-kata/index.html',
+      gameName: 'Rail Kata',
+      getValue: (stats) => stats.games['rail-kata'] ? Math.max(stats.games['rail-kata'].questionsSolved || 0, (stats.games['rail-kata'].levelsCompleted || 0) * 3) : 0,
+      unit: 'BM signals cleared'
+    },
+    {
+      id: 'quest_sky_grammar',
+      title: 'Solve 6 Grammar Checkpoints in Sky Grammar',
+      subtitle: 'Pilot classic fighter planes and ace English grammar intercepts across the Pacific!',
+      icon: '✈️',
+      color: 'cyan',
+      xpReward: 250,
+      target: 6,
+      gameLink: './games/sky-grammar/index.html',
+      gameName: 'Sky Grammar',
+      getValue: (stats) => stats.games['sky-grammar-1945'] ? Math.max(stats.games['sky-grammar-1945'].questionsSolved || 0, (stats.games['sky-grammar-1945'].levelsCompleted || 0) * 3) : 0,
+      unit: 'grammar drills solved'
+    },
     {
       id: 'quest_tankmath_missions',
       title: 'Solve 6 Artillery Equations in TankMath',
@@ -699,12 +796,52 @@
     }
   }
 
+  const DEFAULT_SDK_AVATAR_LOADOUT = {
+    v: 1,
+    gender: 'boy',
+    aura: 'aura_indigo',
+    backItem: 'back_none',
+    skin: 'skin_peach',
+    eyes: 'eyes_sparkle_big',
+    nose: 'nose_soft_button',
+    mouth: 'mouth_sweet_smile',
+    faceAccessory: 'face_rosy_cheeks',
+    hair: 'hair_short_dark',
+    top: 'top_school_uniform',
+    bottom: 'bottom_denim_jeans',
+    shoes: 'shoes_school_white',
+    hat: 'hat_none',
+    companion: 'comp_none'
+  };
+
+  function sanitizeSdkAvatarLoadout(raw) {
+    const out = Object.assign({}, DEFAULT_SDK_AVATAR_LOADOUT);
+    if (!raw || typeof raw !== 'object') return out;
+    if (raw.gender === 'girl' || raw.gender === 'boy') {
+      out.gender = raw.gender;
+    }
+    const slots = [
+      'aura', 'backItem', 'skin', 'eyes', 'nose', 'mouth', 'faceAccessory',
+      'hair', 'top', 'bottom', 'shoes', 'hat', 'companion'
+    ];
+    slots.forEach(slot => {
+      const val = raw[slot];
+      if (typeof val === 'string' && /^[a-z0-9_-]{1,36}$/i.test(val)) {
+        out[slot] = val;
+      }
+    });
+    return out;
+  }
+
   function createDefaultAccount(overrides = {}) {
     return Object.assign({
       id: 'guest',
       isGuest: true,
       name: 'Guest Scholar',
       avatar: '🧑‍🎓',
+      avatarLoadout: Object.assign({}, DEFAULT_SDK_AVATAR_LOADOUT),
+      ownedAvatarItems: [],
+      spentXp: 0,
       school: 'OpenAI.com.my Guest',
       state: 'Kuala Lumpur',
       ageBand: '10-12',
@@ -844,6 +981,18 @@
       const sci = safeParse(localStorage.getItem(SCIENCE_STORAGE_KEY), null);
       if (sci && sci.ageBand) acc.ageBand = sci.ageBand;
       if (sci && sci.lang) acc.lang = sci.lang;
+    } else if (window.location.pathname.includes('sky-grammar') && typeof localStorage !== 'undefined') {
+      const sky = safeParse(localStorage.getItem(SKYGRAMMAR_STORAGE_KEY), null);
+      if (sky && sky.ageBand) acc.ageBand = sky.ageBand;
+      if (sky && sky.lang) acc.lang = sky.lang;
+    } else if (window.location.pathname.includes('rail-kata') && typeof localStorage !== 'undefined') {
+      const rail = safeParse(localStorage.getItem(RAILKATA_STORAGE_KEY), null);
+      if (rail && rail.ageBand) acc.ageBand = rail.ageBand;
+      if (rail && rail.lang) acc.lang = rail.lang;
+    } else if (window.location.pathname.includes('kilat-sonic') && typeof localStorage !== 'undefined') {
+      const kilat = safeParse(localStorage.getItem(KILATSONIC_STORAGE_KEY), null);
+      if (kilat && kilat.ageBand) acc.ageBand = kilat.ageBand;
+      if (kilat && kilat.lang) acc.lang = kilat.lang;
     }
 
     savePortalStore(store);
@@ -912,6 +1061,54 @@
     scienceData.lang = account.lang || scienceData.lang || 'en';
     localStorage.setItem(SCIENCE_STORAGE_KEY, JSON.stringify(scienceData));
     account.gameSnapshots[SCIENCE_STORAGE_KEY] = JSON.stringify(scienceData);
+
+    const skyData = safeParse(localStorage.getItem(SKYGRAMMAR_STORAGE_KEY), {
+      ageBand: account.ageBand || '10-12',
+      lang: account.lang || 'en',
+      aircraft: 'mustang',
+      completed: {},
+      bossesDefeated: 0,
+      questionsSolved: 0,
+      xp: 0,
+      bestScore: 0
+    });
+    skyData.ageBand = account.ageBand || skyData.ageBand || '10-12';
+    skyData.lang = account.lang || skyData.lang || 'en';
+    localStorage.setItem(SKYGRAMMAR_STORAGE_KEY, JSON.stringify(skyData));
+    account.gameSnapshots[SKYGRAMMAR_STORAGE_KEY] = JSON.stringify(skyData);
+
+    const railData = safeParse(localStorage.getItem(RAILKATA_STORAGE_KEY), {
+      ageBand: account.ageBand || '10-12',
+      lang: account.lang || 'en',
+      trainId: 'ets-kilat',
+      completed: {},
+      bossesDefeated: 0,
+      questionsSolved: 0,
+      xp: 0,
+      bestScore: 0
+    });
+    railData.ageBand = account.ageBand || railData.ageBand || '10-12';
+    railData.lang = account.lang || railData.lang || 'en';
+    localStorage.setItem(RAILKATA_STORAGE_KEY, JSON.stringify(railData));
+    account.gameSnapshots[RAILKATA_STORAGE_KEY] = JSON.stringify(railData);
+
+    const kilatData = safeParse(localStorage.getItem(KILATSONIC_STORAGE_KEY), {
+      ageBand: account.ageBand || '10-12',
+      lang: account.lang || 'en',
+      subjectTrack: 'sejarah',
+      hero: 'kilat',
+      graphicsProfile: getGraphicsMode(),
+      completed: {},
+      prisms: {},
+      bossesDefeated: 0,
+      questionsSolved: 0,
+      xp: 0,
+      bestScore: 0
+    });
+    kilatData.ageBand = account.ageBand || kilatData.ageBand || '10-12';
+    kilatData.lang = account.lang || kilatData.lang || 'en';
+    localStorage.setItem(KILATSONIC_STORAGE_KEY, JSON.stringify(kilatData));
+    account.gameSnapshots[KILATSONIC_STORAGE_KEY] = JSON.stringify(kilatData);
 
     const leapData = safeParse(localStorage.getItem(LEAP_STORAGE_KEY), {
       age: account.ageBand || '10-12',
@@ -1154,7 +1351,7 @@
           if (s >= 1) {
             snapLevels++;
             snapStars += Math.min(3, s);
-            if (lvlNum > 0 && lvlNum % 10 === 0) snapBosses++;
+            if (lvlNum > 0 && lvlNum % 10 === 0 && typeof snapData.bossesDefeated !== 'number') snapBosses++;
             levelRecords.push({ gameId: game.id, ageBand: snapData.ageBand || account.ageBand || '10-12', level: lvlNum, stars: Math.min(3, s) });
           }
         });
@@ -1263,6 +1460,8 @@
 
     const bonusXp = Number(account.bonusXp) || 0;
     const totalXp = gameXpSum + bonusXp;
+    const spentXp = Math.max(0, Number(account.spentXp) || 0);
+    const availableXp = Math.max(0, totalXp - spentXp);
     const xpPerLevel = 300;
     const level = Math.floor(totalXp / xpPerLevel) + 1;
     const currentLevelXp = totalXp % xpPerLevel;
@@ -1301,6 +1500,10 @@
       accountId: account.id,
       name: account.name,
       avatar: account.avatar,
+      avatarLoadout: sanitizeSdkAvatarLoadout(account.avatarLoadout),
+      ownedAvatarItems: Array.isArray(account.ownedAvatarItems) ? account.ownedAvatarItems.slice() : [],
+      spentXp,
+      availableXp,
       isGuest: Boolean(account.isGuest),
       school: account.school || 'Malaysia',
       state: account.state || 'Kuala Lumpur',
@@ -1348,6 +1551,12 @@
       const scienceStars = (st.games['science-quest-my'] && st.games['science-quest-my'].totalStars) || 0;
       const tankXp = (st.games['tankmath-armageddon'] && st.games['tankmath-armageddon'].xp) || 0;
       const tankStars = (st.games['tankmath-armageddon'] && st.games['tankmath-armageddon'].totalStars) || 0;
+      const skyXp = (st.games['sky-grammar-1945'] && st.games['sky-grammar-1945'].xp) || 0;
+      const skyStars = (st.games['sky-grammar-1945'] && st.games['sky-grammar-1945'].totalStars) || 0;
+      const railXp = (st.games['rail-kata'] && st.games['rail-kata'].xp) || 0;
+      const railStars = (st.games['rail-kata'] && st.games['rail-kata'].totalStars) || 0;
+      const kilatXp = (st.games['kilat-sonic'] && st.games['kilat-sonic'].xp) || 0;
+      const kilatStars = (st.games['kilat-sonic'] && st.games['kilat-sonic'].totalStars) || 0;
 
       entries.push({
         id: acc.id,
@@ -1368,6 +1577,9 @@
         slugXp,
         scienceXp,
         tankXp,
+        skyXp,
+        railXp,
+        kilatXp,
         totalStars: st.totalStars,
         leapStars,
         titanStars,
@@ -1376,14 +1588,17 @@
         slugStars,
         scienceStars,
         tankStars,
+        skyStars,
+        railStars,
+        kilatStars,
         level: st.level,
         rankTitle: st.rankTitle
       });
     });
 
     BASE_SCHOLARS.forEach(p => {
-      const totalXp = p.leapXp + p.titanXp + (p.voxelXp || 0) + (p.floraXp || 0) + (p.slugXp || 0) + (p.scienceXp || 0) + (p.tankXp || 0);
-      const totalStars = p.leapStars + p.titanStars + (p.voxelStars || 0) + (p.floraStars || 0) + (p.slugStars || 0) + (p.scienceStars || 0) + (p.tankStars || 0);
+      const totalXp = p.leapXp + p.titanXp + (p.voxelXp || 0) + (p.floraXp || 0) + (p.slugXp || 0) + (p.scienceXp || 0) + (p.tankXp || 0) + (p.skyXp || 0) + (p.railXp || 0) + (p.kilatXp || 0);
+      const totalStars = p.leapStars + p.titanStars + (p.voxelStars || 0) + (p.floraStars || 0) + (p.slugStars || 0) + (p.scienceStars || 0) + (p.tankStars || 0) + (p.skyStars || 0) + (p.railStars || 0) + (p.kilatStars || 0);
       const level = Math.floor(totalXp / 300) + 1;
       entries.push({
         id: p.id,
@@ -1404,6 +1619,9 @@
         slugXp: p.slugXp || 0,
         scienceXp: p.scienceXp || 0,
         tankXp: p.tankXp || 0,
+        skyXp: p.skyXp || 0,
+        railXp: p.railXp || 0,
+        kilatXp: p.kilatXp || 0,
         totalStars,
         leapStars: p.leapStars,
         titanStars: p.titanStars,
@@ -1412,6 +1630,9 @@
         slugStars: p.slugStars || 0,
         scienceStars: p.scienceStars || 0,
         tankStars: p.tankStars || 0,
+        skyStars: p.skyStars || 0,
+        railStars: p.railStars || 0,
+        kilatStars: p.kilatStars || 0,
         level,
         rankTitle: getRankTitle(level, p.ageBand)
       });
@@ -1439,6 +1660,15 @@
       if (filter === 'tankmath-armageddon') {
         return (b.tankXp - a.tankXp) || (b.totalXp - a.totalXp);
       }
+      if (filter === 'sky-grammar-1945') {
+        return (b.skyXp - a.skyXp) || (b.totalXp - a.totalXp);
+      }
+      if (filter === 'rail-kata') {
+        return (b.railXp - a.railXp) || (b.totalXp - a.totalXp);
+      }
+      if (filter === 'kilat-sonic') {
+        return (b.kilatXp - a.kilatXp) || (b.totalXp - a.totalXp);
+      }
       return (b.totalXp - a.totalXp) || (b.totalStars - a.totalStars);
     });
 
@@ -1457,7 +1687,13 @@
                   ? entry.scienceXp
                   : filter === 'tankmath-armageddon'
                     ? entry.tankXp
-                    : entry.totalXp;
+                    : filter === 'sky-grammar-1945'
+                      ? entry.skyXp
+                      : filter === 'rail-kata'
+                        ? entry.railXp
+                        : filter === 'kilat-sonic'
+                          ? entry.kilatXp
+                          : entry.totalXp;
       const displayStars = filter === 'learn-and-leap'
         ? entry.leapStars
         : filter === 'titan-academy'
@@ -1472,7 +1708,13 @@
                   ? entry.scienceStars
                   : filter === 'tankmath-armageddon'
                     ? entry.tankStars
-                    : entry.totalStars;
+                    : filter === 'sky-grammar-1945'
+                      ? entry.skyStars
+                      : filter === 'rail-kata'
+                        ? entry.railStars
+                        : filter === 'kilat-sonic'
+                          ? entry.kilatStars
+                          : entry.totalStars;
       return Object.assign({}, entry, {
         rank: idx + 1,
         displayXp,
@@ -1516,6 +1758,9 @@
     if (p.includes('slug-math')) return 'slug-math';
     if (p.includes('science-quest-my')) return 'science-quest-my';
     if (p.includes('tankmath-armageddon')) return 'tankmath-armageddon';
+    if (p.includes('sky-grammar')) return 'sky-grammar-1945';
+    if (p.includes('rail-kata')) return 'rail-kata';
+    if (p.includes('kilat-sonic')) return 'kilat-sonic';
 
     const cleanSegs = p.split('/').filter(Boolean);
     const ignoreTop = new Set(['index.html', 'admin.html', 'shared', 'functions', 'checks', 'templates', 'studio-template']);
@@ -1529,14 +1774,20 @@
   }
 
   let liveServerTelemetry = {
-    realOnline: { total: 1, byGame: { 'learn-and-leap': 0, 'titan-academy': 0, 'voxel-craft-my': 0, 'flora-scholars': 0, 'slug-math': 0, 'science-quest-my': 0, 'tankmath-armageddon': 0, 'portal-hub': 1 }, sessions: [] },
+    realOnline: { total: 1, byGame: { 'learn-and-leap': 0, 'titan-academy': 0, 'voxel-craft-my': 0, 'flora-scholars': 0, 'slug-math': 0, 'science-quest-my': 0, 'tankmath-armageddon': 0, 'sky-grammar-1945': 0, 'rail-kata': 0, 'kilat-sonic': 0, 'portal-hub': 1 }, sessions: [] },
     scholarsCount: 1,
     recentEvents: []
   };
 
   // Dynamic micro-fluctuation state so the counter breathes naturally in real time
-  let liveStreamDelta = { leap: 0, titan: 0, voxel: 0, flora: 0, slug: 0, science: 0, tank: 0, hub: 0, lastFeedAction: 'Connected to OpenAI.com.my Live Server' };
+  let liveStreamDelta = { leap: 0, titan: 0, voxel: 0, flora: 0, slug: 0, science: 0, tank: 0, sky: 0, rail: 0, kilat: 0, hub: 0, lastFeedAction: 'Connected to OpenAI.com.my Live Server' };
   const SAMPLE_LIVE_ACTIONS = [
+    { game: 'kilat-sonic', text: 'Aiman Z. (Melaka) blitzed 360° Emerald Melaka Loop with ★★★ in Kilat Kancil (+345 XP)' },
+    { game: 'kilat-sonic', text: 'Chloe W. (KL) defeated Dr. Kabut Chrono Titan MK-IV in Kilat Kancil (+460 XP)' },
+    { game: 'rail-kata', text: 'Siti A. (Perak) cleared Ipoh Limestone Valley with ★★★ in Rail Kata (+325 XP)' },
+    { game: 'rail-kata', text: 'Jason L. (Penang) unlocked Highland Cloud Viaduct on ETS Kilat in Rail Kata (+425 XP)' },
+    { game: 'sky-grammar-1945', text: 'Amira N. (Selangor) breached Sky Carrier Coral Zephyr in Sky Grammar (+410 XP)' },
+    { game: 'sky-grammar-1945', text: 'Ryan T. (Penang) reached Wing Commander rank with ★★★ in Sky Grammar (+295 XP)' },
     { game: 'science-quest-my', text: 'Irfan H. (Selangor) shattered Prism Goliath STEM Barrier in Science Quest MY (+180 XP)' },
     { game: 'science-quest-my', text: 'Mei Fang (Penang) built Tier 3 Tesla Coil & Acid Mortar combo in Sector 3 Cryo-Chem (+240 XP)' },
     { game: 'slug-math', text: 'Danial H. (Selangor) deployed SV-001 Math Slug Tank & rescued 3 POW Scholars in Sector 2 (+220 XP)' },
@@ -1609,7 +1860,7 @@
     const adminCfg = store.adminConfig || { onlineDisplayMode: 'hybrid', communityBaseCount: 380 };
     const localTabs = updateLocalTabPresence();
 
-    const realByGame = { 'learn-and-leap': 0, 'titan-academy': 0, 'voxel-craft-my': 0, 'flora-scholars': 0, 'slug-math': 0, 'science-quest-my': 0, 'tankmath-armageddon': 0, 'portal-hub': 0 };
+    const realByGame = { 'learn-and-leap': 0, 'titan-academy': 0, 'voxel-craft-my': 0, 'flora-scholars': 0, 'slug-math': 0, 'science-quest-my': 0, 'tankmath-armageddon': 0, 'sky-grammar-1945': 0, 'rail-kata': 0, 'kilat-sonic': 0, 'portal-hub': 0 };
     const activeSessions = (liveServerTelemetry.realOnline && liveServerTelemetry.realOnline.sessions && liveServerTelemetry.realOnline.sessions.length > 0)
       ? liveServerTelemetry.realOnline.sessions
       : localTabs;
@@ -1635,6 +1886,9 @@
           'slug-math': realByGame['slug-math'],
           'science-quest-my': realByGame['science-quest-my'],
           'tankmath-armageddon': realByGame['tankmath-armageddon'],
+          'sky-grammar-1945': realByGame['sky-grammar-1945'],
+          'rail-kata': realByGame['rail-kata'],
+          'kilat-sonic': realByGame['kilat-sonic'],
           'portal-hub': realByGame['portal-hub']
         },
         topStates: [
@@ -1662,8 +1916,11 @@
     const slugOnline = Math.max(1, Math.round(base * 0.39) + wave6 + (liveStreamDelta.slug || 0) + realByGame['slug-math']);
     const scienceOnline = Math.max(1, Math.round(base * 0.42) + wave7 + (liveStreamDelta.science || 0) + realByGame['science-quest-my']);
     const tankOnline = Math.max(1, Math.round(base * 0.37) + wave4 + (liveStreamDelta.tank || 0) + realByGame['tankmath-armageddon']);
+    const skyOnline = Math.max(1, Math.round(base * 0.40) + wave6 + (liveStreamDelta.sky || 0) + realByGame['sky-grammar-1945']);
+    const railOnline = Math.max(1, Math.round(base * 0.43) + wave5 + (liveStreamDelta.rail || 0) + realByGame['rail-kata']);
+    const kilatOnline = Math.max(1, Math.round(base * 0.46) + wave6 + (liveStreamDelta.kilat || 0) + realByGame['kilat-sonic']);
     const hubOnline = Math.max(1, Math.round(base * 0.11) + wave3 + liveStreamDelta.hub + realByGame['portal-hub']);
-    const totalOnline = leapOnline + titanOnline + voxelOnline + floraOnline + slugOnline + scienceOnline + tankOnline + hubOnline;
+    const totalOnline = leapOnline + titanOnline + voxelOnline + floraOnline + slugOnline + scienceOnline + tankOnline + skyOnline + railOnline + kilatOnline + hubOnline;
 
     return {
       mode: 'hybrid',
@@ -1679,6 +1936,9 @@
         'slug-math': slugOnline,
         'science-quest-my': scienceOnline,
         'tankmath-armageddon': tankOnline,
+        'sky-grammar-1945': skyOnline,
+        'rail-kata': railOnline,
+        'kilat-sonic': kilatOnline,
         'portal-hub': hubOnline
       },
       topStates: [
@@ -1721,7 +1981,7 @@
   // =========================================================================
   // PUBLIC USER ACTIONS (ACCOUNTS, GUEST, QUESTS, SCORE REPORTING)
   // =========================================================================
-  function createScholarAccount({ name, avatar, school, state, ageBand, lang, importGuestProgress = true }) {
+  function createScholarAccount({ name, avatar, avatarLoadout, school, state, ageBand, lang, importGuestProgress = true }) {
     const cleanName = String(name || '').trim();
     if (!cleanName) throw new Error('Please enter your Scholar Name.');
 
@@ -1734,6 +1994,9 @@
       isGuest: false,
       name: cleanName,
       avatar: avatar || AVATARS[0],
+      avatarLoadout: sanitizeSdkAvatarLoadout(avatarLoadout || (guestAcc && guestAcc.avatarLoadout)),
+      ownedAvatarItems: Array.isArray(guestAcc && guestAcc.ownedAvatarItems) ? guestAcc.ownedAvatarItems.slice() : [],
+      spentXp: Math.max(0, Number(guestAcc && guestAcc.spentXp) || 0),
       school: String(school || '').trim() || 'Malaysian Scholar',
       state: state || 'Kuala Lumpur',
       ageBand: ageBand || (guestAcc ? guestAcc.ageBand : '10-12'),
@@ -1797,6 +2060,19 @@
       acc.name = String(updates.name).trim();
     }
     if (updates.avatar) acc.avatar = updates.avatar;
+    if (updates.avatarLoadout && typeof updates.avatarLoadout === 'object') {
+      acc.avatarLoadout = sanitizeSdkAvatarLoadout(updates.avatarLoadout);
+    }
+    if (Array.isArray(updates.ownedAvatarItems)) {
+      acc.ownedAvatarItems = Array.from(
+        new Set(
+          updates.ownedAvatarItems.filter(v => typeof v === 'string' && /^[a-z0-9_-]{1,36}$/i.test(v))
+        )
+      );
+    }
+    if (updates.spentXp !== undefined) {
+      acc.spentXp = Math.max(0, Number(updates.spentXp) || 0);
+    }
     if (updates.school !== undefined) acc.school = String(updates.school).trim() || 'Malaysia';
     if (updates.state) acc.state = updates.state;
     if (updates.ageBand) acc.ageBand = updates.ageBand;
@@ -2395,10 +2671,14 @@
   }
 
   // =========================================================================
-  // UNIFIED O.A.I. STANDARD GAME CONTROLS & FULLSCREEN SYSTEM (v3.1)
+  // UNIFIED O.A.I. STANDARD GAME CONTROLS & FULLSCREEN SYSTEM (v3.1.1)
   // Standardizes Main Page, Start Game, Full Screen & Exit across ALL games
+  // + True iPhone Standalone PWA & Mobile Maximized Fullscreen Support
   // =========================================================================
   let isIosPseudoFullscreen = false;
+  let lastNativeFsAttemptTs = 0;
+  let fsPostEnterTimer = null;
+  const IOS_FS_TIP_DISMISSED_KEY = 'oai_ios_fs_tip_dismissed';
 
   const STD_LABELS = {
     en: {
@@ -2417,7 +2697,19 @@
       stayBtn: 'Stay & Continue Playing',
       menuBtn: 'Return to Game Menu',
       fsBtn: 'Toggle Full Screen Mode',
-      leaveBtn: 'Exit to Main Page'
+      leaveBtn: 'Exit to Main Page',
+      iosFsBadge: 'IPHONE FULL SCREEN GUIDE',
+      iosFsTitle: 'Get 100% Edge-to-Edge Full Screen on iPhone',
+      iosFsDesc: 'Apple iOS prevents browser tabs from hiding Safari or Chrome toolbars. Add O.A.I. Malaysia to your Home Screen once to play all 7 games with zero browser bars:',
+      iosFsStep1: 'Tap the Share button (⎋) in your iPhone browser toolbar.',
+      iosFsStep2: 'Scroll down and tap "Add to Home Screen" (＋), then launch O.A.I. Malaysia from your Home Screen.',
+      iosFsTip: 'Quick Safari tip: Tap the page menu (AA / ⋯) → "Hide Toolbar" to shrink bars right now.',
+      iosFsContinue: 'Continue Playing Maximized',
+      iosFsDismiss: "Don't show again",
+      gfxEco: 'Eco',
+      gfxStandard: 'Standard',
+      gfxUltra: 'Ultra Vector',
+      gfxTitle: 'Graphics Mode (Eco / Standard / Ultra Vector)'
     },
     ms: {
       mainPage: 'Laman Utama',
@@ -2435,7 +2727,19 @@
       stayBtn: 'Teruskan Bermain',
       menuBtn: 'Kembali ke Menu Permainan',
       fsBtn: 'Tukar Mod Skrin Penuh',
-      leaveBtn: 'Keluar ke Laman Utama'
+      leaveBtn: 'Keluar ke Laman Utama',
+      iosFsBadge: 'PANDUAN SKRIN PENUH IPHONE',
+      iosFsTitle: 'Skrin Penuh 100% Tanpa Bar Pelayar di iPhone',
+      iosFsDesc: 'Apple iOS menghalang tab pelayar daripada menyembunyikan bar Safari/Chrome. Tambah O.A.I. Malaysia ke Skrin Utama sekali untuk main semua 7 permainan secara skrin penuh sebenar:',
+      iosFsStep1: 'Tekan butang Kongsi / Share (⎋) pada bar pelayar iPhone anda.',
+      iosFsStep2: 'Pilih "Add to Home Screen" (＋), kemudian buka O.A.I. Malaysia dari Skrin Utama.',
+      iosFsTip: 'Tip pantas Safari: Tekan menu halaman (AA / ⋯) → "Hide Toolbar" untuk mengecilkan bar sekarang.',
+      iosFsContinue: 'Teruskan Bermain (Dimaksimumkan)',
+      iosFsDismiss: 'Jangan tunjuk lagi',
+      gfxEco: 'Eco',
+      gfxStandard: 'Standard',
+      gfxUltra: 'Ultra Vector',
+      gfxTitle: 'Mod Grafik (Eco / Standard / Ultra Vector)'
     },
     zh: {
       mainPage: '返回主页',
@@ -2453,7 +2757,19 @@
       stayBtn: '留下来继续游玩',
       menuBtn: '返回游戏菜单',
       fsBtn: '切换全屏模式',
-      leaveBtn: '退出并返回主页'
+      leaveBtn: '退出并返回主页',
+      iosFsBadge: 'IPHONE 全屏模式指南',
+      iosFsTitle: '在 iPhone 开启 100% 无边框真全屏',
+      iosFsDesc: '苹果 iOS 系统禁止网页在普通浏览器标签页中隐藏标签栏与工具栏。将 O.A.I. Malaysia 添加到主屏幕一次，即可 100% 隐藏浏览器按钮畅玩全部 7 款游戏：',
+      iosFsStep1: '点击 iPhone 浏览器工具栏中的「分享」按钮 (⎋)。',
+      iosFsStep2: '向下滑动选择「添加到主屏幕」(＋)，然后从桌面图标打开 O.A.I. Malaysia。',
+      iosFsTip: 'Safari 快捷技巧：点击地址栏菜单 (AA / ⋯) →「隐藏工具栏」可立即缩小栏位。',
+      iosFsContinue: '继续最大化游玩',
+      iosFsDismiss: '不再提示',
+      gfxEco: 'Eco',
+      gfxStandard: 'Standard',
+      gfxUltra: 'Ultra Vector',
+      gfxTitle: '画质性能模式 (Eco / Standard / Ultra Vector)'
     }
   };
 
@@ -2463,8 +2779,194 @@
     restart: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
     maximize: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
     minimize: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
-    exit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>'
+    exit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+    share: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>',
+    gfx: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>'
   };
+
+  // =========================================================================
+  // UNIFIED GRAPHICS PERFORMANCE MODES (Eco / Standard / Ultra Vector)
+  // Synced across Main Portal + all 7 games for low-spec to flagship devices
+  // =========================================================================
+  const GRAPHICS_MODE_ORDER = ['eco', 'balanced', 'high'];
+  const GRAPHICS_MODES = {
+    eco: {
+      id: 'eco',
+      label: 'Eco',
+      shortLabel: 'Eco',
+      badge: '0.75x',
+      description: '0.75x fast render, shadows & heavy FX off — smooth 60fps on older phones & low-spec PCs',
+      maxDpr: 0.75,
+      renderScale: 0.75,
+      particleScale: 0.25,
+      shadows: false,
+      atmosphere: false,
+      bloom: false,
+      blur: false,
+      detailLevel: 1,
+      scienceQuestTier: 'low'
+    },
+    balanced: {
+      id: 'balanced',
+      label: 'Standard',
+      shortLabel: 'Std',
+      badge: '1.25x',
+      description: 'Crisp native graphics, shadows & balanced effects for phones, tablets & laptops',
+      maxDpr: 1.25,
+      renderScale: 1.2,
+      particleScale: 0.65,
+      shadows: true,
+      atmosphere: true,
+      bloom: false,
+      blur: true,
+      detailLevel: 2,
+      scienceQuestTier: 'med'
+    },
+    high: {
+      id: 'high',
+      label: 'Ultra Vector',
+      shortLabel: 'Ultra',
+      badge: '2x AA',
+      description: '2x supersampled Ultra Vector sharpness, full shadows, sunbeams & rich particle FX',
+      maxDpr: 2.25,
+      renderScale: 2.0,
+      particleScale: 1.25,
+      shadows: true,
+      atmosphere: true,
+      bloom: true,
+      blur: true,
+      detailLevel: 3,
+      scienceQuestTier: 'high'
+    }
+  };
+
+  function normalizeGraphicsMode(mode) {
+    if (typeof mode !== 'string') return null;
+    const raw = mode.trim().toLowerCase();
+    if (raw === 'eco' || raw === 'low' || raw === 'eco (low-spec)') return 'eco';
+    if (raw === 'balanced' || raw === 'standard' || raw === 'med' || raw === 'medium' || raw === 'std') return 'balanced';
+    if (raw === 'high' || raw === 'ultra' || raw === 'ultra vector' || raw === 'ultra-vector') return 'high';
+    return null;
+  }
+
+  function detectRecommendedGraphicsMode() {
+    try {
+      if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'eco';
+      }
+      const nav = typeof navigator !== 'undefined' ? navigator : null;
+      const cores = nav && typeof nav.hardwareConcurrency === 'number' ? nav.hardwareConcurrency : 0;
+      const mem = nav && typeof nav.deviceMemory === 'number' ? nav.deviceMemory : 0;
+      if ((cores > 0 && cores <= 2) || (mem > 0 && mem <= 2)) return 'eco';
+      if ((cores > 0 && cores <= 4) || (mem > 0 && mem <= 4)) return 'balanced';
+      const minSide = typeof screen !== 'undefined' ? Math.min(screen.width || 9999, screen.height || 9999) : 9999;
+      if (cores >= 8 && (!mem || mem >= 8) && minSide >= 640) return 'high';
+    } catch (_) {}
+    return 'balanced';
+  }
+
+  function getGraphicsMode() {
+    try {
+      const saved = normalizeGraphicsMode(localStorage.getItem(GRAPHICS_STORAGE_KEY));
+      if (saved) return saved;
+      // Seamless migration if player already chose a tier inside TankMath Armageddon
+      const tankRaw = localStorage.getItem(TANKMATH_STORAGE_KEY);
+      if (tankRaw) {
+        const parsed = JSON.parse(tankRaw);
+        const migrated = normalizeGraphicsMode(parsed && parsed.preferredSpec);
+        if (migrated) return migrated;
+      }
+    } catch (_) {}
+    return detectRecommendedGraphicsMode();
+  }
+
+  function getGraphicsProfile(mode) {
+    const id = normalizeGraphicsMode(mode) || getGraphicsMode();
+    return Object.assign({}, GRAPHICS_MODES[id] || GRAPHICS_MODES.balanced);
+  }
+
+  function getEffectiveDpr(mode) {
+    const profile = getGraphicsProfile(mode);
+    const rawDpr = (typeof window !== 'undefined' && Number(window.devicePixelRatio)) || 1;
+    if (profile.id === 'eco') return 0.75;
+    if (profile.id === 'high') {
+      return Number(Math.max(1.75, Math.min(rawDpr * 1.35, 2.25)).toFixed(3));
+    }
+    return Number(Math.max(1, Math.min(rawDpr, 1.25)).toFixed(3));
+  }
+
+  function syncGraphicsButtons(mode) {
+    const profile = getGraphicsProfile(mode);
+    const labels = getActiveControlLabels();
+    const isNarrow = typeof window !== 'undefined' && typeof window.innerWidth === 'number' && window.innerWidth <= 520;
+    const textLabel = isNarrow ? profile.shortLabel : profile.label;
+    try {
+      const btn = document.getElementById('oai-btn-gfx');
+      if (btn) {
+        btn.setAttribute('data-gfx-mode', profile.id);
+        btn.setAttribute('title', `${labels.gfxTitle}: ${profile.label} (${profile.badge})`);
+        btn.setAttribute('aria-label', `${labels.gfxTitle}: ${profile.label}`);
+        if (btn.classList) {
+          btn.classList.remove('oai-gfx-eco', 'oai-gfx-balanced', 'oai-gfx-high');
+          btn.classList.add('oai-gfx-' + profile.id);
+        }
+        const lbl = btn.querySelector && btn.querySelector('.oai-btn-label');
+        if (lbl) lbl.textContent = textLabel;
+      }
+    } catch (_) {}
+  }
+
+  function applyGraphicsModeToDom(mode) {
+    const id = normalizeGraphicsMode(mode) || getGraphicsMode();
+    try {
+      if (document && document.documentElement && typeof document.documentElement.setAttribute === 'function') {
+        document.documentElement.setAttribute('data-oai-gfx', id);
+      }
+      if (document && document.body && typeof document.body.setAttribute === 'function') {
+        document.body.setAttribute('data-oai-gfx', id);
+      }
+    } catch (_) {}
+    syncGraphicsButtons(id);
+    return id;
+  }
+
+  function setGraphicsMode(mode, options) {
+    const next = normalizeGraphicsMode(mode) || 'balanced';
+    const profile = getGraphicsProfile(next);
+    try {
+      localStorage.setItem(GRAPHICS_STORAGE_KEY, next);
+    } catch (_) {}
+    applyGraphicsModeToDom(next);
+    try {
+      let evt;
+      if (typeof CustomEvent === 'function') {
+        evt = new CustomEvent('oai:graphics-mode-change', { detail: { mode: next, profile } });
+      } else if (typeof Event === 'function') {
+        evt = new Event('oai:graphics-mode-change');
+        evt.detail = { mode: next, profile };
+      }
+      if (evt && typeof window.dispatchEvent === 'function') {
+        window.dispatchEvent(evt);
+      }
+    } catch (_) {}
+    try {
+      if (typeof dispatchFullscreenResizeBurst === 'function') {
+        dispatchFullscreenResizeBurst();
+      }
+    } catch (_) {}
+    if (!options || options.silent !== true) {
+      showInGameXpToast(`Graphics: ${profile.label} (${profile.badge})`, profile.description);
+    }
+    notifyListeners('graphics-mode-changed', { mode: next, profile });
+    return profile;
+  }
+
+  function cycleGraphicsMode(options) {
+    const current = getGraphicsMode();
+    const idx = GRAPHICS_MODE_ORDER.indexOf(current);
+    const next = GRAPHICS_MODE_ORDER[(idx + 1) % GRAPHICS_MODE_ORDER.length];
+    return setGraphicsMode(next, options);
+  }
 
   function getActiveControlLabels() {
     try {
@@ -2495,6 +2997,151 @@
     }
   }
 
+  function isIosPhone() {
+    try {
+      const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+      if (/iPhone|iPod/i.test(ua)) return true;
+      // Also detect iPhone Safari when "Request Desktop Website" is enabled (reports MacIntel + touch + compact screen)
+      const platform = (typeof navigator !== 'undefined' && navigator.platform) || '';
+      const maxTouch = (typeof navigator !== 'undefined' && navigator.maxTouchPoints) || 0;
+      const minScreen = typeof screen !== 'undefined' ? Math.min(screen.width || 9999, screen.height || 9999) : 9999;
+      if (platform === 'MacIntel' && maxTouch > 1 && minScreen <= 500) return true;
+      return false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function isIosDevice() {
+    try {
+      const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+      const platform = (typeof navigator !== 'undefined' && navigator.platform) || '';
+      const maxTouch = (typeof navigator !== 'undefined' && navigator.maxTouchPoints) || 0;
+      return /iPhone|iPod|iPad/i.test(ua) || (platform === 'MacIntel' && maxTouch > 1);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function isStandalonePwa() {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.standalone === true) return true;
+      if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        if (window.matchMedia('(display-mode: standalone)').matches) return true;
+        if (window.matchMedia('(display-mode: fullscreen)').matches) return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function canUseNativeFullscreen(el) {
+    if (isIosPhone()) return false; // Apple WebKit disables Element.requestFullscreen on iPhone
+    const target = el || document.documentElement;
+    if (!target) return false;
+    const enabled =
+      document.fullscreenEnabled !== false &&
+      document.webkitFullscreenEnabled !== false;
+    const hasMethod =
+      typeof target.requestFullscreen === 'function' ||
+      typeof target.webkitRequestFullscreen === 'function' ||
+      typeof target.msRequestFullscreen === 'function';
+    return Boolean(enabled && hasMethod);
+  }
+
+  function syncVisualViewportHeight() {
+    try {
+      const vv = window.visualViewport;
+      const h = (vv && vv.height) || window.innerHeight || 0;
+      if (
+        h > 0 &&
+        document.documentElement &&
+        document.documentElement.style &&
+        typeof document.documentElement.style.setProperty === 'function'
+      ) {
+        document.documentElement.style.setProperty('--oai-vvh', `${Math.round(h)}px`);
+      }
+    } catch (_) {}
+  }
+
+  function closeIosFullscreenGuideSheet() {
+    const sheet = document.getElementById('openai-ios-fs-sheet');
+    if (sheet && sheet.classList) {
+      sheet.classList.remove('open');
+    }
+  }
+
+  function openIosFullscreenGuideSheet(forceShow) {
+    try {
+      if (!forceShow && localStorage.getItem(IOS_FS_TIP_DISMISSED_KEY) === '1') {
+        return false;
+      }
+    } catch (_) {}
+
+    const labels = getActiveControlLabels();
+    let sheet = document.getElementById('openai-ios-fs-sheet');
+    if (!sheet) {
+      sheet = document.createElement('div');
+      sheet.id = 'openai-ios-fs-sheet';
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      sheet.setAttribute('aria-labelledby', 'openai-ios-fs-title');
+      sheet.innerHTML = `
+        <div class="oai-ios-fs-card">
+          <div class="oai-ios-fs-badge">${SVG_ICONS.share} <span id="oai-ios-fs-badge-txt">${labels.iosFsBadge}</span></div>
+          <h2 id="openai-ios-fs-title">${labels.iosFsTitle}</h2>
+          <p id="oai-ios-fs-desc">${labels.iosFsDesc}</p>
+          <ol class="oai-ios-fs-steps">
+            <li><span class="oai-step-num">1</span><span id="oai-ios-fs-step1">${labels.iosFsStep1}</span></li>
+            <li><span class="oai-step-num">2</span><span id="oai-ios-fs-step2">${labels.iosFsStep2}</span></li>
+          </ol>
+          <div class="oai-ios-fs-tip" id="oai-ios-fs-tip">${labels.iosFsTip}</div>
+          <div class="oai-ios-fs-actions">
+            <button type="button" id="oai-ios-fs-continue" class="oai-ios-fs-primary">${labels.iosFsContinue}</button>
+            <button type="button" id="oai-ios-fs-dismiss" class="oai-ios-fs-secondary">${labels.iosFsDismiss}</button>
+          </div>
+        </div>
+      `;
+      if (document.body) {
+        document.body.appendChild(sheet);
+      }
+      sheet.addEventListener('click', (e) => {
+        if (e.target === sheet) closeIosFullscreenGuideSheet();
+      });
+      const contBtn = document.getElementById('oai-ios-fs-continue');
+      if (contBtn) {
+        contBtn.addEventListener('click', () => closeIosFullscreenGuideSheet());
+      }
+      const dismissBtn = document.getElementById('oai-ios-fs-dismiss');
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', () => {
+          try {
+            localStorage.setItem(IOS_FS_TIP_DISMISSED_KEY, '1');
+          } catch (_) {}
+          closeIosFullscreenGuideSheet();
+        });
+      }
+    } else {
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt('oai-ios-fs-badge-txt', labels.iosFsBadge);
+      setTxt('openai-ios-fs-title', labels.iosFsTitle);
+      setTxt('oai-ios-fs-desc', labels.iosFsDesc);
+      setTxt('oai-ios-fs-step1', labels.iosFsStep1);
+      setTxt('oai-ios-fs-step2', labels.iosFsStep2);
+      setTxt('oai-ios-fs-tip', labels.iosFsTip);
+      setTxt('oai-ios-fs-continue', labels.iosFsContinue);
+      setTxt('oai-ios-fs-dismiss', labels.iosFsDismiss);
+    }
+
+    if (sheet && sheet.classList) {
+      sheet.classList.add('open');
+      return true;
+    }
+    return false;
+  }
+
   function isNativeFullscreen() {
     return Boolean(
       document.fullscreenElement ||
@@ -2514,9 +3161,11 @@
   }
 
   function dispatchFullscreenResizeBurst() {
+    syncVisualViewportHeight();
     window.dispatchEvent(new Event('resize'));
     [60, 180, 380, 650].forEach((delay) => {
       setTimeout(() => {
+        syncVisualViewportHeight();
         window.dispatchEvent(new Event('resize'));
       }, delay);
     });
@@ -2530,58 +3179,97 @@
     if (document.body && document.body.classList) {
       document.body.classList.toggle('openai-fullscreen-mode', active);
       document.body.classList.toggle('openai-ios-fullscreen', active && !isNativeFullscreen());
+      document.body.classList.toggle('oai-standalone-pwa', isStandalonePwa());
     }
   }
 
-  async function toggleFullscreen(forceState) {
+  async function toggleFullscreen(forceState, opts) {
     const currentlyFull = isFullscreenActive();
     const targetFull = typeof forceState === 'boolean' ? forceState : !currentlyFull;
     const docEl = document.documentElement;
+    const fromUserClick = Boolean(opts && opts.fromUserClick);
+    const upgradeToNative = Boolean(opts && opts.upgradeToNative && !isNativeFullscreen());
 
-    if (targetFull && !currentlyFull) {
+    if (fsPostEnterTimer) {
+      clearTimeout(fsPostEnterTimer);
+      fsPostEnterTimer = null;
+    }
+
+    if (targetFull && (!currentlyFull || upgradeToNative)) {
       let nativeSucceeded = false;
-      try {
-        if (docEl.requestFullscreen) {
-          await docEl.requestFullscreen({ navigationUI: 'hide' });
-          nativeSucceeded = isNativeFullscreen();
-        } else if (docEl.webkitRequestFullscreen) {
-          docEl.webkitRequestFullscreen();
-          nativeSucceeded = true;
-        } else if (docEl.msRequestFullscreen) {
-          docEl.msRequestFullscreen();
-          nativeSucceeded = true;
+      if (canUseNativeFullscreen(docEl)) {
+        lastNativeFsAttemptTs = Date.now();
+        try {
+          if (typeof docEl.requestFullscreen === 'function') {
+            await Promise.race([
+              Promise.resolve(docEl.requestFullscreen({ navigationUI: 'hide' })),
+              new Promise((resolve) => setTimeout(resolve, 450))
+            ]);
+            nativeSucceeded = isNativeFullscreen();
+          } else if (typeof docEl.webkitRequestFullscreen === 'function') {
+            docEl.webkitRequestFullscreen();
+            nativeSucceeded = isNativeFullscreen();
+          } else if (typeof docEl.msRequestFullscreen === 'function') {
+            docEl.msRequestFullscreen();
+            nativeSucceeded = isNativeFullscreen();
+          }
+          const preferredOrientation = (docEl.dataset && docEl.dataset.portalOrientation) || 'landscape';
+          if (nativeSucceeded && typeof screen !== 'undefined' && screen.orientation && typeof screen.orientation.lock === 'function') {
+            screen.orientation.lock(preferredOrientation).catch(() => {});
+          }
+        } catch (_) {
+          nativeSucceeded = false;
         }
-        const preferredOrientation = (docEl.dataset && docEl.dataset.portalOrientation) || 'landscape';
-        if (screen.orientation && typeof screen.orientation.lock === 'function') {
-          screen.orientation.lock(preferredOrientation).catch(() => {});
-        }
-      } catch (_) {
-        nativeSucceeded = false;
       }
+
+      if (!nativeSucceeded && isIosDevice() && !isStandalonePwa()) {
+        try {
+          if (typeof window.scrollTo === 'function') {
+            window.scrollTo(0, 1);
+          }
+        } catch (_) {}
+      }
+
+      syncVisualViewportHeight();
       isIosPseudoFullscreen = !nativeSucceeded;
       applyFullscreenClasses(true);
-      setTimeout(() => {
-        if (!isNativeFullscreen() && isFullscreenActive()) {
+
+      if (!nativeSucceeded && fromUserClick && isIosPhone() && !isStandalonePwa()) {
+        openIosFullscreenGuideSheet(false);
+      }
+
+      fsPostEnterTimer = setTimeout(() => {
+        fsPostEnterTimer = null;
+        syncVisualViewportHeight();
+        if (!isNativeFullscreen() && (isIosPseudoFullscreen || isFullscreenActive())) {
           isIosPseudoFullscreen = true;
-          if (document.body) document.body.classList.add('openai-ios-fullscreen');
+          applyFullscreenClasses(true);
         }
         syncFullscreenButtons();
-      }, 90);
+      }, 120);
     } else if (!targetFull && currentlyFull) {
+      lastNativeFsAttemptTs = 0;
+      isIosPseudoFullscreen = false;
+      closeIosFullscreenGuideSheet();
+      applyFullscreenClasses(false);
       try {
         if (document.exitFullscreen && document.fullscreenElement) {
-          await document.exitFullscreen();
+          await Promise.race([
+            Promise.resolve(document.exitFullscreen()),
+            new Promise((resolve) => setTimeout(resolve, 350))
+          ]);
         } else if (document.webkitExitFullscreen && document.webkitFullscreenElement) {
           document.webkitExitFullscreen();
         }
       } catch (_) {}
-      if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+      if (typeof screen !== 'undefined' && screen.orientation && typeof screen.orientation.unlock === 'function') {
         try {
           screen.orientation.unlock();
         } catch (_) {}
       }
       isIosPseudoFullscreen = false;
       applyFullscreenClasses(false);
+      syncVisualViewportHeight();
     }
     syncFullscreenButtons();
     dispatchFullscreenResizeBurst();
@@ -2591,8 +3279,15 @@
   function syncFullscreenButtons() {
     const nativeNow = isNativeFullscreen();
     if (!nativeNow && !isIosPseudoFullscreen) {
-      applyFullscreenClasses(false);
+      // If a webview/embedded browser immediately rejected native FS right after requesting it, fall back to edge-to-edge CSS FS
+      if (lastNativeFsAttemptTs > 0 && Date.now() - lastNativeFsAttemptTs < 350) {
+        isIosPseudoFullscreen = true;
+        applyFullscreenClasses(true);
+      } else {
+        applyFullscreenClasses(false);
+      }
     } else if (nativeNow) {
+      lastNativeFsAttemptTs = 0;
       applyFullscreenClasses(true);
     }
 
@@ -2606,7 +3301,11 @@
       stdFsBtn.classList.toggle('is-fullscreen', active);
       const iconSlot = stdFsBtn.querySelector('.oai-btn-icon');
       const textSlot = stdFsBtn.querySelector('.oai-btn-label');
-      if (iconSlot) iconSlot.innerHTML = active ? SVG_ICONS.minimize : SVG_ICONS.maximize;
+      const nextIconKey = active ? 'min' : 'max';
+      if (iconSlot && (!iconSlot.getAttribute || iconSlot.getAttribute('data-oai-icon') !== nextIconKey)) {
+        if (typeof iconSlot.setAttribute === 'function') iconSlot.setAttribute('data-oai-icon', nextIconKey);
+        iconSlot.innerHTML = active ? SVG_ICONS.minimize : SVG_ICONS.maximize;
+      }
       if (textSlot) textSlot.textContent = active ? labels.exitFullScreen : labels.fullScreen;
     }
 
@@ -2759,7 +3458,7 @@
     const menuBtn = Array.from(document.querySelectorAll('button')).find((b) => {
       if (b.closest('#oai-std-game-bar') || b.closest('#openai-portal-exit-modal') || !isElementVisible(b)) return false;
       const lbl = ((b.getAttribute('aria-label') || '') + ' ' + (b.textContent || '')).toLowerCase();
-      return /return to title|title screen|main menu|sector hub|select op/.test(lbl);
+      return /return to title|title screen|title menu|main menu|sector hub|select op/.test(lbl);
     });
     if (menuBtn) {
       menuBtn.click();
@@ -2835,11 +3534,24 @@
       'a[title*="Portal Hub"]',
       'a[title*="Return to O.A.I."]',
       'a[title*="Return to OpenAI.com.my"]',
-      'a[aria-label*="O.A.I. Malaysia"]'
+      'a[aria-label*="O.A.I. Malaysia"]',
+      '[data-testid="title-download-project-zip"]',
+      '[data-testid="tab-deploy-portal"]',
+      '[data-testid="download-full-project-zip-btn"]'
     ];
     document.querySelectorAll(legacyHubSelectors.join(',')).forEach((el) => {
       if (!insideStd(el)) {
         el.setAttribute('data-oai-deduped', 'hub');
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+
+    // 1b. Safety net: hide any legacy "Back to OpenAI.com.my", "Export ZIP", or "Push to GitHub" buttons inside games
+    document.querySelectorAll('a, button').forEach((el) => {
+      if (insideStd(el)) return;
+      const txt = ((el.textContent || '') + ' ' + (el.getAttribute('aria-label') || '')).trim();
+      if (/back\s+to\s+openai\.com\.my|←\s*openai\.com\.my|openai\.com\.my\s*(hub|portal\s*hub)|download\s+full\s+project.*\.zip|export.*zip|push.*to\s*github/i.test(txt)) {
+        el.setAttribute('data-oai-deduped', 'legacy-dev-or-openai');
         el.style.setProperty('display', 'none', 'important');
       }
     });
@@ -2922,8 +3634,8 @@
         tryReturnToGameMenu(detectCurrentGameArea());
       });
       document.getElementById('openai-exit-fs-btn').addEventListener('click', () => {
-        toggleFullscreen();
         modal.classList.remove('open');
+        toggleFullscreen(undefined, { fromUserClick: true });
       });
     } else {
       const link = document.getElementById('openai-exit-confirm-link');
@@ -3004,16 +3716,25 @@
       document.addEventListener(ev, syncFullscreenButtons);
     });
     const handleViewportOrRotationChange = () => {
+      syncVisualViewportHeight();
       dispatchFullscreenResizeBurst();
     };
+    syncVisualViewportHeight();
+    window.addEventListener('resize', syncVisualViewportHeight);
     window.addEventListener('orientationchange', handleViewportOrRotationChange);
     if (window.visualViewport && typeof window.visualViewport.addEventListener === 'function') {
-      window.visualViewport.addEventListener('resize', dispatchFullscreenResizeBurst);
+      window.visualViewport.addEventListener('resize', handleViewportOrRotationChange);
+      window.visualViewport.addEventListener('scroll', syncVisualViewportHeight);
     }
 
-    // Allow Esc to close exit modal or exit fallback pseudo-fullscreen cleanly
+    // Allow Esc to close iOS guide sheet, exit modal, or exit fallback pseudo-fullscreen cleanly
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const iosSheet = document.getElementById('openai-ios-fs-sheet');
+        if (iosSheet && iosSheet.classList && iosSheet.classList.contains('open')) {
+          closeIosFullscreenGuideSheet();
+          return;
+        }
         const modal = document.getElementById('openai-portal-exit-modal');
         if (modal && modal.classList.contains('open')) {
           modal.classList.remove('open');
@@ -3025,21 +3746,29 @@
       }
     });
 
-    // If launched with ?fullscreen=1 from the portal, enter fullscreen immediately and on first user tap
+    // If launched with ?fullscreen=1 from the portal, maximize immediately and upgrade to native FS on first tap where supported
     try {
       const params = new URLSearchParams(window.location.search);
       if (params.get('fullscreen') === '1') {
+        syncVisualViewportHeight();
         isIosPseudoFullscreen = true;
         applyFullscreenClasses(true);
         syncFullscreenButtons();
         dispatchFullscreenResizeBurst();
-        const enterOnFirstTap = () => {
-          toggleFullscreen(true);
-          window.removeEventListener('pointerdown', enterOnFirstTap);
-          window.removeEventListener('keydown', enterOnFirstTap);
-        };
-        window.addEventListener('pointerdown', enterOnFirstTap, { once: true });
-        window.addEventListener('keydown', enterOnFirstTap, { once: true });
+        if (canUseNativeFullscreen(document.documentElement)) {
+          const enterOnFirstTap = (ev) => {
+            window.removeEventListener('pointerdown', enterOnFirstTap);
+            window.removeEventListener('keydown', enterOnFirstTap);
+            if (ev && ev.target && ev.target.closest && ev.target.closest('#oai-std-game-bar')) {
+              return;
+            }
+            if (isFullscreenActive() && !isNativeFullscreen()) {
+              toggleFullscreen(true, { fromUserClick: false, upgradeToNative: true });
+            }
+          };
+          window.addEventListener('pointerdown', enterOnFirstTap);
+          window.addEventListener('keydown', enterOnFirstTap);
+        }
       }
     } catch (_) {}
   }
@@ -3059,6 +3788,9 @@
     const isSlug = detectedId === 'slug-math' || path.includes('slug-math');
     const isScience = detectedId === 'science-quest-my' || path.includes('science-quest-my');
     const isTank = detectedId === 'tankmath-armageddon' || path.includes('tankmath-armageddon');
+    const isSkyGrammar = detectedId === 'sky-grammar-1945' || path.includes('sky-grammar');
+    const isRailKata = detectedId === 'rail-kata' || path.includes('rail-kata');
+    const isKilatSonic = detectedId === 'kilat-sonic' || path.includes('kilat-sonic');
 
     const store = loadPortalStore();
     const matchedGame = getAllGames(store).find(g => g.id === detectedId);
@@ -3068,7 +3800,7 @@
 
     const activeAcc = store.accounts[store.activeAccountId];
     if (activeAcc) {
-      [LEAP_STORAGE_KEY, TITAN_STORAGE_KEY, VOXEL_STORAGE_KEY, FLORA_STORAGE_KEY, SLUG_STORAGE_KEY, SCIENCE_STORAGE_KEY, customStorageKey].forEach((k) => {
+      [LEAP_STORAGE_KEY, TITAN_STORAGE_KEY, VOXEL_STORAGE_KEY, FLORA_STORAGE_KEY, SLUG_STORAGE_KEY, SCIENCE_STORAGE_KEY, SKYGRAMMAR_STORAGE_KEY, RAILKATA_STORAGE_KEY, KILATSONIC_STORAGE_KEY, customStorageKey].forEach((k) => {
         const cur = localStorage.getItem(k);
         if (cur && !activeAcc.gameSnapshots[k]) {
           activeAcc.gameSnapshots[k] = cur;
@@ -3092,7 +3824,13 @@
                 ? 'Science Quest MY'
                 : isTank
                   ? 'TankMath Artillery'
-                  : (matchedGame && matchedGame.title) || detectedId;
+                  : isSkyGrammar
+                    ? 'Sky Grammar'
+                    : isRailKata
+                      ? 'Rail Kata'
+                      : isKilatSonic
+                        ? 'Kilat Kancil: Sonic Dash'
+                        : (matchedGame && matchedGame.title) || detectedId;
 
     const rawSetItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
@@ -3105,6 +3843,9 @@
         key === SLUG_STORAGE_KEY ||
         key === SCIENCE_STORAGE_KEY ||
         key === TANKMATH_STORAGE_KEY ||
+        key === SKYGRAMMAR_STORAGE_KEY ||
+        key === RAILKATA_STORAGE_KEY ||
+        key === KILATSONIC_STORAGE_KEY ||
         key === customStorageKey
       ) {
         try {
@@ -3128,9 +3869,11 @@
     };
 
     const onReady = () => {
+      syncVisualViewportHeight();
       if (document.body && typeof document.body.setAttribute === 'function') {
         document.body.setAttribute('data-portal-game', detectedId);
         document.body.classList.add('oai-has-std-bar');
+        document.body.classList.toggle('oai-standalone-pwa', isStandalonePwa());
       }
       mountInGameHud(detectedId, gameLabel);
       installTouchAndExitGuards();
@@ -3232,12 +3975,19 @@
       detectedId === 'slug-math' ||
       detectedId === 'tankmath-armageddon' ||
       detectedId === 'flora-scholars' ||
-      detectedId === 'voxel-craft-my';
+      detectedId === 'voxel-craft-my' ||
+      detectedId === 'sky-grammar-1945' ||
+      detectedId === 'rail-kata' ||
+      detectedId === 'kilat-sonic';
 
     const style = document.createElement('style');
     style.id = 'oai-std-game-controls-css';
     style.textContent = `
       :root {
+        --oai-sat: env(safe-area-inset-top, 0px);
+        --oai-sar: env(safe-area-inset-right, 0px);
+        --oai-sab: env(safe-area-inset-bottom, 0px);
+        --oai-sal: env(safe-area-inset-left, 0px);
         --oai-bar-h: 48px;
       }
       @media (max-width: 640px) {
@@ -3267,37 +4017,37 @@
          Prevents ANY game HUD or fixed overlay from colliding with the bar
          ===================================================================== */
       body.oai-has-std-bar:not(.openai-fullscreen-mode)[data-portal-game="titan-academy"] {
-        padding-top: var(--oai-bar-h) !important;
+        padding-top: calc(var(--oai-bar-h) + var(--oai-sat)) !important;
       }
       body.oai-has-std-bar:not(.openai-fullscreen-mode)[data-portal-game="science-quest-my"] .app-shell {
-        padding-top: calc(var(--oai-bar-h) + 10px) !important;
+        padding-top: calc(var(--oai-bar-h) + var(--oai-sat) + 10px) !important;
       }
       body.oai-has-std-bar:not(.openai-fullscreen-mode)[data-portal-game="learn-and-leap"] .game-shell {
-        padding-top: calc(var(--oai-bar-h) + 6px) !important;
+        padding-top: calc(var(--oai-bar-h) + var(--oai-sat) + 6px) !important;
         box-sizing: border-box !important;
       }
       ${usesRootViewportFrame ? `
-      /* React full-viewport SPAs: contain fixed HUD descendants cleanly below the 48px top bar */
+      /* React full-viewport SPAs: contain fixed HUD descendants cleanly below the top bar */
       body.oai-has-std-bar:not(.openai-fullscreen-mode) #root {
         position: fixed !important;
-        top: var(--oai-bar-h) !important;
+        top: calc(var(--oai-bar-h) + var(--oai-sat)) !important;
         left: 0 !important;
         right: 0 !important;
         bottom: 0 !important;
         width: 100vw !important;
-        height: calc(100dvh - var(--oai-bar-h)) !important;
+        height: calc(var(--oai-vvh, 100dvh) - var(--oai-bar-h) - var(--oai-sat)) !important;
         overflow-x: hidden !important;
         overflow-y: auto !important;
         transform: translateZ(0) !important;
       }
       ` : ''}
 
-      /* Fullscreen locks distraction-free edge-to-edge 100vw x 100dvh */
+      /* Fullscreen locks distraction-free edge-to-edge 100vw x visualViewport height */
       body.openai-ios-fullscreen {
         position: fixed !important;
         inset: 0 !important;
         width: 100vw !important;
-        height: 100dvh !important;
+        height: var(--oai-vvh, 100dvh) !important;
         overflow: hidden !important;
       }
 
@@ -3317,9 +4067,9 @@
         padding: 0 !important;
         margin: 0 !important;
         width: 100vw !important;
-        height: 100dvh !important;
+        height: var(--oai-vvh, 100dvh) !important;
         max-width: 100vw !important;
-        max-height: 100dvh !important;
+        max-height: var(--oai-vvh, 100dvh) !important;
         overflow: hidden !important;
         display: block !important;
       }
@@ -3328,9 +4078,9 @@
       :fullscreen .game-frame,
       :-webkit-full-screen .game-frame {
         width: 100vw !important;
-        height: 100dvh !important;
+        height: var(--oai-vvh, 100dvh) !important;
         max-width: 100vw !important;
-        max-height: 100dvh !important;
+        max-height: var(--oai-vvh, 100dvh) !important;
         aspect-ratio: auto !important;
         border-radius: 0 !important;
         border: none !important;
@@ -3341,7 +4091,7 @@
       :fullscreen #world,
       :-webkit-full-screen #world {
         width: 100vw !important;
-        height: 100dvh !important;
+        height: var(--oai-vvh, 100dvh) !important;
         display: block !important;
       }
 
@@ -3350,7 +4100,7 @@
       body.openai-fullscreen-mode[data-portal-game="titan-academy"] {
         padding-top: 0 !important;
         overflow: hidden !important;
-        height: 100dvh !important;
+        height: var(--oai-vvh, 100dvh) !important;
         width: 100vw !important;
       }
       html.openai-fullscreen-mode [data-portal-game="titan-academy"] > .app > header,
@@ -3368,9 +4118,9 @@
       html.openai-fullscreen-mode [data-portal-game="titan-academy"] > .app {
         max-width: 100vw !important;
         width: 100vw !important;
-        height: 100dvh !important;
+        height: var(--oai-vvh, 100dvh) !important;
         margin: 0 !important;
-        padding: 44px 12px 8px !important;
+        padding: calc(40px + var(--oai-sat)) calc(12px + var(--oai-sar)) calc(8px + var(--oai-sab)) calc(12px + var(--oai-sal)) !important;
         display: flex !important;
         flex-direction: column !important;
         overflow: hidden !important;
@@ -3428,7 +4178,7 @@
         :-webkit-full-screen #world {
           width: 100vw !important;
           height: auto !important;
-          max-height: calc(100dvh - 110px) !important;
+          max-height: calc(var(--oai-vvh, 100dvh) - 110px) !important;
           aspect-ratio: 16 / 9 !important;
           margin: auto 0 !important;
         }
@@ -3455,8 +4205,8 @@
       body.openai-fullscreen-mode .app-shell {
         max-width: 100vw !important;
         width: 100vw !important;
-        height: 100dvh !important;
-        padding: 42px 10px 6px !important;
+        height: var(--oai-vvh, 100dvh) !important;
+        padding: calc(38px + var(--oai-sat)) calc(10px + var(--oai-sar)) calc(6px + var(--oai-sab)) calc(10px + var(--oai-sal)) !important;
         gap: 6px !important;
         overflow: hidden !important;
       }
@@ -3468,11 +4218,11 @@
         aspect-ratio: auto !important;
       }
 
-      /* ALL CANVAS / ROOT CONTAINERS: Fit 100vw x 100dvh in Fullscreen */
+      /* ALL CANVAS / ROOT CONTAINERS: Fit 100vw x visualViewport height in Fullscreen */
       html.openai-fullscreen-mode,
       body.openai-fullscreen-mode {
         width: 100vw !important;
-        height: 100dvh !important;
+        height: var(--oai-vvh, 100dvh) !important;
         margin: 0 !important;
         padding: 0 !important;
         overflow: hidden !important;
@@ -3485,7 +4235,7 @@
         right: 0 !important;
         bottom: 0 !important;
         width: 100vw !important;
-        height: 100dvh !important;
+        height: var(--oai-vvh, 100dvh) !important;
         transform: none !important;
       }
 
@@ -3498,13 +4248,13 @@
         top: 0;
         left: 0;
         right: 0;
-        height: var(--oai-bar-h);
+        height: calc(var(--oai-bar-h) + var(--oai-sat));
         z-index: 99990;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        padding: 0 12px;
+        padding: var(--oai-sat) calc(12px + var(--oai-sar)) 0 calc(12px + var(--oai-sal));
         background: #0F0B24;
         border-bottom: 1px solid rgba(129, 140, 248, 0.28);
         box-shadow: 0 4px 16px rgba(4, 3, 14, 0.55);
@@ -3519,28 +4269,65 @@
       :fullscreen #oai-std-game-bar,
       :-webkit-full-screen #oai-std-game-bar {
         left: auto;
-        right: 10px;
-        top: 8px;
+        right: calc(10px + var(--oai-sar));
+        top: calc(8px + var(--oai-sat));
         height: 36px;
         width: auto;
-        max-width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px - var(--oai-sal) - var(--oai-sar));
         padding: 0 8px;
         border-radius: 10px;
-        background: rgba(15, 11, 36, 0.88);
+        background: rgba(15, 11, 36, 0.86);
         border: 1px solid rgba(129, 140, 248, 0.42);
         opacity: 0.78;
         transition: opacity 0.16s ease;
       }
-      html.openai-fullscreen-mode #oai-std-game-bar:hover,
-      body.openai-fullscreen-mode #oai-std-game-bar:hover,
-      :fullscreen #oai-std-game-bar:hover,
-      :-webkit-full-screen #oai-std-game-bar:hover {
-        opacity: 1;
+      @media (hover: hover) and (pointer: fine) {
+        html.openai-fullscreen-mode #oai-std-game-bar:hover,
+        body.openai-fullscreen-mode #oai-std-game-bar:hover,
+        :fullscreen #oai-std-game-bar:hover,
+        :-webkit-full-screen #oai-std-game-bar:hover {
+          opacity: 1;
+        }
       }
       html.openai-fullscreen-mode #oai-std-game-bar .oai-bar-meta,
       body.openai-fullscreen-mode #oai-std-game-bar .oai-bar-meta,
       :fullscreen #oai-std-game-bar .oai-bar-meta {
         display: none !important;
+      }
+      /* Mobile & iPhone Full Screen: collapse floating bar to compact icon-only pill (~144px) */
+      @media (max-width: 900px), (max-height: 540px) {
+        html.openai-fullscreen-mode #oai-std-game-bar,
+        body.openai-fullscreen-mode #oai-std-game-bar,
+        :fullscreen #oai-std-game-bar,
+        :-webkit-full-screen #oai-std-game-bar {
+          top: calc(6px + var(--oai-sat));
+          right: calc(6px + var(--oai-sar));
+          height: 34px;
+          padding: 0 5px;
+          gap: 4px;
+          border-radius: 999px;
+          opacity: 0.82;
+        }
+        html.openai-fullscreen-mode #oai-std-game-bar .oai-bar-left,
+        html.openai-fullscreen-mode #oai-std-game-bar .oai-bar-right,
+        body.openai-fullscreen-mode #oai-std-game-bar .oai-bar-left,
+        body.openai-fullscreen-mode #oai-std-game-bar .oai-bar-right {
+          gap: 4px;
+        }
+        html.openai-fullscreen-mode #oai-std-game-bar .oai-btn-label,
+        body.openai-fullscreen-mode #oai-std-game-bar .oai-btn-label,
+        :fullscreen #oai-std-game-bar .oai-btn-label {
+          display: none !important;
+        }
+        html.openai-fullscreen-mode #oai-std-game-bar .oai-std-btn,
+        body.openai-fullscreen-mode #oai-std-game-bar .oai-std-btn,
+        :fullscreen #oai-std-game-bar .oai-std-btn {
+          width: 30px;
+          height: 28px;
+          padding: 0;
+          gap: 0;
+          border-radius: 999px;
+        }
       }
 
       #oai-std-game-bar .oai-bar-left,
@@ -3608,6 +4395,10 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        pointer-events: none;
+      }
+      #oai-std-game-bar .oai-btn-label {
+        pointer-events: none;
       }
 
       /* 1. Main Page Button (Always Top-Left) */
@@ -3643,6 +4434,59 @@
         background: rgba(251, 191, 36, 0.2);
         border-color: #FBBF24;
         color: #FFFFFF;
+      }
+
+      /* 2b. Graphics Performance Mode Toggle Button (Eco / Standard / Ultra Vector) */
+      #oai-std-game-bar .oai-std-gfx-btn {
+        background: #1B153B;
+        border-color: rgba(56, 189, 248, 0.45);
+        color: #BAE6FD;
+      }
+      #oai-std-game-bar .oai-std-gfx-btn.oai-gfx-eco {
+        background: rgba(16, 185, 129, 0.2);
+        border-color: rgba(52, 211, 153, 0.58);
+        color: #A7F3D0;
+      }
+      #oai-std-game-bar .oai-std-gfx-btn.oai-gfx-eco:hover {
+        background: rgba(16, 185, 129, 0.34);
+        border-color: #34D399;
+        color: #FFFFFF;
+      }
+      #oai-std-game-bar .oai-std-gfx-btn.oai-gfx-balanced {
+        background: rgba(14, 165, 233, 0.2);
+        border-color: rgba(56, 189, 248, 0.58);
+        color: #BAE6FD;
+      }
+      #oai-std-game-bar .oai-std-gfx-btn.oai-gfx-balanced:hover {
+        background: rgba(14, 165, 233, 0.34);
+        border-color: #38BDF8;
+        color: #FFFFFF;
+      }
+      #oai-std-game-bar .oai-std-gfx-btn.oai-gfx-high {
+        background: rgba(139, 92, 246, 0.24);
+        border-color: rgba(192, 132, 252, 0.65);
+        color: #EDE9FE;
+      }
+      #oai-std-game-bar .oai-std-gfx-btn.oai-gfx-high:hover {
+        background: rgba(139, 92, 246, 0.38);
+        border-color: #C084FC;
+        color: #FFFFFF;
+      }
+
+      /* Global Eco / Ultra Vector GPU & Fill-Rate Performance Optimizations */
+      html[data-oai-gfx="eco"] *,
+      html[data-oai-gfx="eco"] *::before,
+      html[data-oai-gfx="eco"] *::after {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      html[data-oai-gfx="eco"] canvas {
+        image-rendering: auto;
+        filter: none;
+      }
+      html[data-oai-gfx="high"] canvas {
+        shape-rendering: geometricPrecision;
+        filter: contrast(1.04) saturate(1.08);
       }
 
       /* 3. Full Screen Toggle Button */
@@ -3691,7 +4535,7 @@
       }
       @media (max-width: 640px) {
         #oai-std-game-bar {
-          padding: 0 8px;
+          padding: var(--oai-sat) calc(8px + var(--oai-sar)) 0 calc(8px + var(--oai-sal));
           gap: 6px;
         }
         #oai-std-game-bar .oai-bar-left,
@@ -3705,10 +4549,26 @@
           gap: 4px;
         }
       }
+      @media (max-width: 460px) {
+        #oai-std-game-bar .oai-std-btn {
+          padding: 0 6px;
+          font-size: 10.5px;
+          gap: 3px;
+        }
+        #oai-std-game-bar #oai-btn-fullscreen .oai-btn-label,
+        #oai-std-game-bar #oai-btn-exit .oai-btn-label {
+          display: none;
+        }
+        #oai-std-game-bar #oai-btn-fullscreen,
+        #oai-std-game-bar #oai-btn-exit {
+          width: 30px;
+          padding: 0;
+        }
+      }
 
       @media (max-height: 520px) and (orientation: landscape) {
         #oai-std-game-bar {
-          padding: 0 6px;
+          padding: var(--oai-sat) calc(6px + var(--oai-sar)) 0 calc(6px + var(--oai-sal));
           gap: 5px;
         }
         #oai-std-game-bar .oai-bar-meta {
@@ -3720,6 +4580,146 @@
           font-size: 11px;
           gap: 4px;
         }
+      }
+
+      /* =====================================================================
+         IPHONE 100% FULL SCREEN STANDALONE PWA GUIDE SHEET (#openai-ios-fs-sheet)
+         ===================================================================== */
+      #openai-ios-fs-sheet {
+        position: fixed;
+        inset: 0;
+        z-index: 200010;
+        background: rgba(7, 5, 20, 0.82);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: none;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 14px calc(14px + var(--oai-sar)) calc(14px + var(--oai-sab)) calc(14px + var(--oai-sal));
+        box-sizing: border-box;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      @media (min-width: 640px) {
+        #openai-ios-fs-sheet {
+          align-items: center;
+        }
+      }
+      #openai-ios-fs-sheet.open {
+        display: flex;
+      }
+      .oai-ios-fs-card {
+        width: 100%;
+        max-width: 420px;
+        max-height: calc(var(--oai-vvh, 100dvh) - 28px);
+        overflow-y: auto;
+        background: #140F2D;
+        border: 1.5px solid rgba(56, 189, 248, 0.6);
+        border-radius: 20px;
+        padding: 18px 18px 16px;
+        color: #F8FAFC;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+        text-align: left;
+        box-sizing: border-box;
+      }
+      .oai-ios-fs-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: #38BDF8;
+        background: rgba(14, 165, 233, 0.14);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+      .oai-ios-fs-card h2 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.28;
+        color: #FFFFFF;
+      }
+      .oai-ios-fs-card p {
+        margin: 0 0 12px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #CBD5E1;
+      }
+      .oai-ios-fs-steps {
+        list-style: none;
+        margin: 0 0 12px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .oai-ios-fs-steps li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 9px 11px;
+        border-radius: 12px;
+        background: rgba(30, 24, 66, 0.85);
+        border: 1px solid rgba(129, 140, 248, 0.28);
+        font-size: 12.5px;
+        line-height: 1.4;
+        color: #F1F5F9;
+      }
+      .oai-step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: #FBBF24;
+        color: #0F172A;
+        font-size: 12px;
+        font-weight: 800;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .oai-ios-fs-tip {
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: #BAE6FD;
+        background: rgba(12, 74, 110, 0.35);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        border-radius: 10px;
+        padding: 8px 10px;
+        margin-bottom: 14px;
+      }
+      .oai-ios-fs-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .oai-ios-fs-primary {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 11px;
+        border: 1px solid #6EE7B7;
+        background: #10B981;
+        color: #022C22;
+        font-size: 13.5px;
+        font-weight: 800;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .oai-ios-fs-secondary {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        background: transparent;
+        color: #94A3B8;
+        font-size: 12px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
       }
 
       /* =====================================================================
@@ -3858,6 +4858,8 @@
     const stats = getActiveUserStats();
     const labels = getActiveControlLabels();
     const hubHref = resolveMainPageHref();
+    const initGfxMode = getGraphicsMode();
+    const initGfxProfile = getGraphicsProfile(initGfxMode);
 
     const bar = document.createElement('nav');
     bar.id = 'oai-std-game-bar';
@@ -3865,7 +4867,7 @@
     bar.setAttribute('data-testid', 'oai-std-game-bar');
     bar.innerHTML = `
       <div class="oai-bar-left">
-        <a id="oai-btn-mainpage" href="${hubHref}" data-oai-action="main-page" class="oai-std-btn oai-std-mainpage-btn" title="Return to O.A.I. Malaysia Main Page">
+        <a id="oai-btn-mainpage" href="${hubHref}" data-oai-action="main-page" class="oai-std-btn oai-std-mainpage-btn" title="${labels.mainPage}">
           <span class="oai-btn-icon">${SVG_ICONS.home}</span>
           <span class="oai-btn-label">${labels.mainPage}</span>
         </a>
@@ -3881,6 +4883,10 @@
         <button type="button" id="oai-btn-start" data-oai-action="start-game" class="oai-std-btn oai-std-start-btn" title="${labels.startGame}">
           <span class="oai-btn-icon">${SVG_ICONS.play}</span>
           <span class="oai-btn-label">${labels.startGame}</span>
+        </button>
+        <button type="button" id="oai-btn-gfx" data-oai-action="graphics-mode" data-testid="oai-btn-gfx" data-gfx-mode="${initGfxMode}" class="oai-std-btn oai-std-gfx-btn oai-gfx-${initGfxMode}" title="${labels.gfxTitle}: ${initGfxProfile.label} (${initGfxProfile.badge})">
+          <span class="oai-btn-icon">${SVG_ICONS.gfx}</span>
+          <span class="oai-btn-label">${initGfxProfile.label}</span>
         </button>
         <button type="button" id="oai-btn-fullscreen" data-oai-action="fullscreen" data-portal-fullscreen-btn="true" aria-pressed="false" class="oai-std-btn oai-std-fs-btn" title="${labels.fullScreen}">
           <span class="oai-btn-icon">${SVG_ICONS.maximize}</span>
@@ -3903,12 +4909,21 @@
       });
     }
 
+    const gfxBtn = document.getElementById('oai-btn-gfx');
+    if (gfxBtn) {
+      gfxBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        gfxBtn.blur();
+        cycleGraphicsMode();
+      });
+    }
+
     const fsBtn = document.getElementById('oai-btn-fullscreen');
     if (fsBtn) {
       fsBtn.addEventListener('click', (e) => {
         e.preventDefault();
         fsBtn.blur();
-        toggleFullscreen();
+        toggleFullscreen(undefined, { fromUserClick: true });
       });
     }
 
@@ -3925,6 +4940,7 @@
     toast.id = 'openai-portal-xp-toast';
     document.body.appendChild(toast);
 
+    applyGraphicsModeToDom(initGfxMode);
     syncFullscreenButtons();
     syncStandardStartButton(detectedId);
   }
@@ -3952,10 +4968,27 @@
   }
 
 
+  applyGraphicsModeToDom(getGraphicsMode());
+  try {
+    window.addEventListener('resize', () => syncGraphicsButtons(getGraphicsMode()));
+  } catch (_) {}
+
   initInGameBridge();
   startRealtimePresenceTicker();
 
   window.addEventListener('storage', (e) => {
+    if (e.key === GRAPHICS_STORAGE_KEY) {
+      const syncedMode = applyGraphicsModeToDom(getGraphicsMode());
+      const profile = getGraphicsProfile(syncedMode);
+      try {
+        const evt = typeof CustomEvent === 'function'
+          ? new CustomEvent('oai:graphics-mode-change', { detail: { mode: syncedMode, profile } })
+          : (typeof Event === 'function' ? Object.assign(new Event('oai:graphics-mode-change'), { detail: { mode: syncedMode, profile } }) : null);
+        if (evt && typeof window.dispatchEvent === 'function') window.dispatchEvent(evt);
+      } catch (_) {}
+      notifyListeners('graphics-mode-changed', { mode: syncedMode, profile });
+      return;
+    }
     if (
       e.key === LEAP_STORAGE_KEY ||
       e.key === TITAN_STORAGE_KEY ||
@@ -3964,6 +4997,9 @@
       e.key === SLUG_STORAGE_KEY ||
       e.key === SCIENCE_STORAGE_KEY ||
       e.key === TANKMATH_STORAGE_KEY ||
+      e.key === SKYGRAMMAR_STORAGE_KEY ||
+      e.key === RAILKATA_STORAGE_KEY ||
+      e.key === KILATSONIC_STORAGE_KEY ||
       e.key === PORTAL_STORAGE_KEY ||
       e.key === PRESENCE_STORAGE_KEY
     ) {
@@ -3982,17 +5018,135 @@
     });
   }
 
+  function saveAvatarLoadout(loadout, options = {}) {
+    const store = syncLiveStorageToActiveAccount();
+    const acc = store.accounts[store.activeAccountId];
+    if (!acc) return { ok: false, reason: 'No active account' };
+    if (acc.isGuest && !options.allowCloudVerified) {
+      return { ok: false, reason: 'requires_registration' };
+    }
+    acc.avatarLoadout = sanitizeSdkAvatarLoadout(loadout);
+    savePortalStore(store);
+    sendCloudTelemetryHeartbeat();
+    notifyListeners('avatar-updated', { avatarLoadout: acc.avatarLoadout });
+    return { ok: true, stats: calculateAccountStats(acc, store) };
+  }
+
+  function purchaseAvatarItem({ itemId, xpCost = 0, nextLoadout = null, allowCloudVerified = false } = {}) {
+    const cleanId = String(itemId || '').trim();
+    if (!/^[a-z0-9_-]{1,36}$/i.test(cleanId)) {
+      return { ok: false, reason: 'invalid_item' };
+    }
+    const store = syncLiveStorageToActiveAccount();
+    const acc = store.accounts[store.activeAccountId];
+    if (!acc) return { ok: false, reason: 'No active account' };
+    if (acc.isGuest && !allowCloudVerified) {
+      return { ok: false, reason: 'requires_registration' };
+    }
+    if (!Array.isArray(acc.ownedAvatarItems)) acc.ownedAvatarItems = [];
+    if (acc.ownedAvatarItems.includes(cleanId)) {
+      return { ok: false, reason: 'already_owned', stats: calculateAccountStats(acc, store) };
+    }
+    const stats = calculateAccountStats(acc, store);
+    const cost = Math.max(0, Number(xpCost) || 0);
+    if (stats.availableXp < cost) {
+      return { ok: false, reason: 'insufficient_xp', stats };
+    }
+    acc.ownedAvatarItems.push(cleanId);
+    acc.spentXp = Math.max(0, Number(acc.spentXp) || 0) + cost;
+    if (nextLoadout && typeof nextLoadout === 'object') {
+      acc.avatarLoadout = sanitizeSdkAvatarLoadout(nextLoadout);
+    }
+    const ev = logActivityEvent(store, `Unlocked Avatar Gear: ${cleanId} (${cost} XP)`, 0, 'portal-hub');
+    savePortalStore(store);
+    sendCloudTelemetryHeartbeat(ev);
+    const updatedStats = calculateAccountStats(acc, store);
+    notifyListeners('avatar-updated', { itemId: cleanId, stats: updatedStats });
+    return { ok: true, costPaid: cost, stats: updatedStats };
+  }
+
+  function getActiveAvatarSvg(options = {}) {
+    const stats = getActiveUserStats();
+    const l = sanitizeSdkAvatarLoadout(options.loadout || stats.avatarLoadout);
+    const mode = options.mode === 'full' ? 'full' : 'portrait';
+    const size = Math.max(20, Number(options.size) || (mode === 'full' ? 120 : 36));
+    const width = mode === 'full' ? Math.round(size * 0.72) : size;
+    const viewBox = mode === 'full' ? '0 0 180 250' : '34 14 112 112';
+    const skinMap = {
+      skin_porcelain: '#FFF0E5',
+      skin_peach: '#FFE0C8',
+      skin_warm_tan: '#ECC09B',
+      skin_caramel: '#D19466',
+      skin_chestnut: '#A66E4A',
+      skin_espresso: '#7B4D32',
+      skin_cyber_bot: '#BAE6FD',
+      skin_emerald_jade: '#A7F3D0',
+      skin_malayan_tiger: '#FDBA74',
+      skin_golden_legend: '#FEF08A'
+    };
+    const auraMap = {
+      aura_indigo: '#818CF8',
+      aura_mint: '#2DD4BF',
+      aura_amber: '#FB923C',
+      aura_cyber_grid: '#F472B6',
+      aura_lightning_ring: '#38BDF8',
+      aura_golden_halo: '#FBBF24',
+      aura_snowy_stardust_26: '#38BDF8',
+      aura_cny_firework_27: '#EF4444',
+      aura_raya_pelita_27: '#10B981'
+    };
+    const skinHex = skinMap[l.skin] || '#FFE0C8';
+    const auraHex = auraMap[l.aura] || '#818CF8';
+    const isTudung = String(l.hair).includes('tudung');
+    const topHex = l.top.includes('coral') ? '#FB7185'
+      : l.top.includes('teal') ? '#2DD4BF'
+      : l.top.includes('amber') ? '#FBBF24'
+      : l.top.includes('blazer') || l.top.includes('robe') ? '#4338CA'
+      : l.top.includes('titan') ? '#9333EA'
+      : l.top.includes('arcade') ? '#3B82F6'
+      : l.top.includes('cny') ? '#EF4444'
+      : l.top.includes('raya') ? '#10B981'
+      : '#FFFFFF';
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${width}" height="${size}" role="img" aria-label="Scholar Avatar">` +
+      `<circle cx="90" cy="72" r="52" fill="${auraHex}" fill-opacity="0.22"/>` +
+      `<ellipse cx="90" cy="222" rx="44" ry="10" fill="${auraHex}" fill-opacity="0.35"/>` +
+      `<path d="M63 152 L117 152 L114 200 L94 200 L90 172 L86 200 L66 200 Z" fill="#334155" stroke="#3B234A" stroke-width="2"/>` +
+      `<rect x="58" y="197" width="28" height="17" rx="8.5" fill="#FFFFFF" stroke="#3B234A" stroke-width="2"/>` +
+      `<rect x="94" y="197" width="28" height="17" rx="8.5" fill="#FFFFFF" stroke="#3B234A" stroke-width="2"/>` +
+      `<path d="M66 111 Q90 107 114 111 L118 156 Q90 161 62 156 Z" fill="${topHex}" stroke="#3B234A" stroke-width="2"/>` +
+      (isTudung ? `<path d="M46 68 C46 28 134 28 134 68 L136 112 Q90 130 44 112 Z" fill="#818CF8" stroke="#3B234A" stroke-width="2"/>` : '') +
+      `<path d="M52 70 C52 36 128 36 128 70 C130 96 114 110 90 110 C66 110 50 96 52 70 Z" fill="${skinHex}" stroke="#3B234A" stroke-width="2.2"/>` +
+      `<ellipse cx="64" cy="85" rx="7" ry="4" fill="#FF758F" opacity="0.4"/><ellipse cx="116" cy="85" rx="7" ry="4" fill="#FF758F" opacity="0.4"/>` +
+      `<circle cx="73" cy="74" r="8" fill="#312E81"/><circle cx="70.5" cy="71" r="2.8" fill="#FFFFFF"/>` +
+      `<circle cx="107" cy="74" r="8" fill="#312E81"/><circle cx="104.5" cy="71" r="2.8" fill="#FFFFFF"/>` +
+      `<ellipse cx="90" cy="83" rx="3.2" ry="2.2" fill="#E89580"/>` +
+      `<path d="M83.5 92 Q90 98 96.5 92" fill="none" stroke="#3B234A" stroke-width="2.4" stroke-linecap="round"/>` +
+      (!isTudung ? `<path d="M48 70 C44 30 136 30 132 70 C126 56 118 54 112 61 C106 50 98 50 92 61 C84 49 74 50 68 61 C62 54 54 56 48 70 Z" fill="#31234E" stroke="#3B234A" stroke-width="2.2"/>` : '') +
+      `</svg>`;
+  }
+
   window.OpenAIPortal = {
-    version: '3.1.0',
+    version: '3.3.0',
     __isCoreSdk: true,
     BRAND_ARIA_LABEL,
     AVATARS,
+    DEFAULT_SDK_AVATAR_LOADOUT,
     AGE_BANDS,
     LANGUAGES,
     MALAYSIAN_STATES,
     DAILY_QUESTS,
+    GRAPHICS_MODES,
+    getGraphicsMode,
+    getGraphicsProfile,
+    getEffectiveDpr,
+    setGraphicsMode,
+    cycleGraphicsMode,
     getBrandLogoSvg,
     getBrandLockupHtml,
+    getActiveAvatarSvg,
+    saveAvatarLoadout,
+    purchaseAvatarItem,
     getAllGames: () => getAllGames(loadPortalStore()),
     loadManifestGames,
     getActiveUserStats,
@@ -4012,6 +5166,9 @@
     checkGeminiStatus,
     toggleFullscreen,
     isFullscreenActive,
+    isIosPhone,
+    isStandalonePwa,
+    openIosFullscreenGuideSheet,
     openExitConfirmationModal,
     resolveMainPageHref,
     triggerStandardStartAction,
